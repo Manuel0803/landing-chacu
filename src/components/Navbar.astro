@@ -1,41 +1,31 @@
 ---
 import { NAV_ITEMS, SITE } from '../config/site';
+import ChacuWordmark from './ChacuWordmark.astro';
 ---
 
-<header class="fixed inset-x-0 top-4 z-40 flex justify-center px-3 sm:top-5 sm:px-6 pointer-events-none">
+<header class="pointer-events-none fixed inset-x-0 top-4 z-40 flex justify-center px-[12px] sm:top-5 sm:px-6">
   <nav
     aria-label="Navegación principal"
     data-surface="dark"
-    class="pointer-events-auto flex w-full max-w-[420px] items-center justify-between gap-2 rounded-full border border-alabaster/12 bg-forest px-3.5 py-2 text-alabaster shadow-[0_14px_38px_-12px_rgba(2,38,30,0.45)] md:w-auto md:max-w-none md:gap-7 md:px-5 md:py-2"
+    class="pointer-events-auto flex w-full max-w-[420px] items-center justify-between gap-[8px] rounded-full border border-alabaster/22 bg-forest-elevated/95 px-[12px] py-1.5 text-alabaster shadow-[0_14px_38px_-10px_rgba(2,38,30,0.58)] backdrop-blur-md md:w-auto md:max-w-none md:gap-5 md:px-4 md:py-1.5 lg:gap-7 lg:px-5"
   >
-    <!-- Wordmark CHACU -->
     <a
       href="#inicio"
       aria-label={`${SITE.name} — Ir al inicio`}
-      class="inline-flex min-h-[40px] shrink-0 items-center px-1 text-alabaster transition-opacity duration-200 hover:opacity-85"
+      class="inline-flex min-h-[44px] shrink-0 items-center px-[4px] text-alabaster transition-opacity duration-200 hover:opacity-85 md:px-1.5"
     >
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        viewBox="156 364 805 178"
-        fill="none"
-        class="h-[15px] w-auto sm:h-[16px]"
-        aria-hidden="true"
-      >
-        <path
-          fill="currentColor"
-          d="M 716.18 529.92 C662.55,524.99 611.85,487.04 579.53,427.63 C576.27,421.63 574.47,419.21 573.95,420.13 C573.54,420.88 564.57,443.05 554.03,469.39 C543.48,495.73 533.79,519.69 532.48,522.64 L 530.11 528.00 L 509.22 528.00 C497.73,528.00 488.09,527.76 487.79,527.46 C487.26,526.93 497.85,502.50 535.27,418.00 L 553.64 376.50 L 574.76 376.23 L 595.87 375.96 L 598.63 382.23 C606.33,399.77 618.63,421.03 629.35,435.36 C637.74,446.57 655.80,464.93 665.91,472.54 C681.26,484.09 700.36,491.92 718.62,494.17 C735.84,496.28 749.98,492.35 760.56,482.50 C763.23,480.01 765.77,478.09 766.19,478.24 C767.59,478.71 792.00,501.12 792.00,501.93 C792.00,502.36 789.64,505.08 786.75,507.97 C769.70,525.06 745.42,532.61 716.18,529.92 ZM 870.00 529.96 C846.40,527.14 826.47,513.96 817.87,495.50 C811.60,482.02 811.62,482.22 811.24,426.75 L 810.90 376.00 L 832.45 376.00 L 854.00 376.00 L 854.00 422.89 C854.00,466.77 854.13,470.20 855.98,476.19 C858.48,484.31 863.44,490.23 869.76,492.67 C876.66,495.33 890.12,495.14 895.50,492.30 C902.91,488.38 907.74,481.30 909.88,471.20 C910.61,467.73 911.00,450.39 911.00,420.95 L 911.00 376.00 L 932.05 376.00 L 953.10 376.00 L 952.74 426.75 C952.34,483.20 952.45,482.16 945.20,497.00 C933.68,520.58 903.22,533.93 870.00,529.96 ZM 234.50 529.35 C206.13,524.81 182.61,508.72 172.07,486.64 C166.48,474.93 164.56,465.92 164.59,451.50 C164.62,435.82 166.29,428.17 172.44,415.50 C181.52,396.78 198.30,383.16 220.69,376.34 C228.57,373.94 231.14,373.65 245.00,373.60 C262.90,373.54 269.67,374.88 282.50,381.02 C290.78,384.99 303.02,394.29 305.12,398.22 C306.24,400.31 305.49,401.25 293.94,412.17 L 281.57 423.88 L 276.29 418.89 C258.60,402.16 229.91,403.39 214.73,421.52 C200.86,438.10 201.96,466.79 217.05,481.94 C227.41,492.33 240.49,496.52 260.00,495.68 C285.37,494.58 303.65,486.18 319.66,468.28 C334.63,451.53 343.15,443.68 350.60,439.77 C362.56,433.50 366.92,432.83 399.73,432.28 L 428.97 431.78 L 429.23 403.64 L 429.50 375.50 L 450.25 375.23 L 471.00 374.96 L 471.00 451.48 L 471.00 528.00 L 450.00 528.00 L 429.00 528.00 L 429.00 497.50 L 429.00 467.00 L 406.75 467.01 C370.76,467.02 368.44,467.79 354.42,484.52 C334.93,507.78 314.70,520.04 284.13,527.14 C277.53,528.68 271.04,529.23 256.50,529.49 C246.05,529.67 236.15,529.61 234.50,529.35 ZM 326.67 527.33 C326.30,526.97 326.00,525.70 326.00,524.51 C326.00,522.94 328.21,520.86 334.25,516.75 C341.92,511.54 357.38,496.75 364.80,487.52 L 368.00 483.54 L 368.00 505.77 L 368.00 528.00 L 347.67 528.00 C336.48,528.00 327.03,527.70 326.67,527.33 ZM 682.97 459.30 C669.00,451.53 657.82,440.42 654.49,430.98 C650.74,420.34 653.69,410.69 664.08,399.58 C680.01,382.54 698.41,374.36 723.22,373.27 C742.70,372.42 757.30,375.52 771.70,383.58 C778.35,387.29 792.06,399.36 791.92,401.37 C791.88,401.99 785.95,407.76 778.75,414.20 L 765.66 425.90 L 759.88 420.55 C749.23,410.69 735.97,406.58 722.43,408.94 C708.24,411.41 698.15,418.86 691.96,431.44 C688.03,439.40 687.01,448.02 688.96,456.73 C689.63,459.71 690.01,462.32 689.81,462.52 C689.61,462.73 686.53,461.28 682.97,459.30 ZM 326.24 410.25 L 326.50 375.50 L 347.25 375.23 L 368.00 374.96 L 368.00 399.01 C368.00,417.41 367.71,423.14 366.75,423.40 C350.14,427.82 341.64,431.92 333.13,439.62 C329.86,442.58 326.91,445.00 326.58,445.00 C326.25,445.00 326.09,429.36 326.24,410.25 Z"
-        />
-      </svg>
+      <ChacuWordmark class="h-[14px] w-auto sm:h-[15px]" />
     </a>
 
-    <!-- Links Desktop -->
-    <ul class="hidden items-center gap-1 md:flex">
+    <ul class="hidden items-center gap-0.5 md:flex lg:gap-1">
       {
         NAV_ITEMS.map((item) => (
           <li>
             <a
               href={item.href}
-              class="inline-flex min-h-[40px] items-center rounded-full px-3.5 text-sm font-medium text-alabaster/82 transition-colors duration-200 hover:bg-alabaster/8 hover:text-lime"
+              data-nav-link
+              data-nav-target={item.href.slice(1)}
+              class="inline-flex min-h-[44px] items-center rounded-full px-3 text-sm font-medium text-alabaster/84 transition-colors duration-200 hover:bg-alabaster/8 hover:text-lime lg:px-3.5"
             >
               {item.label}
             </a>
@@ -44,20 +34,19 @@ import { NAV_ITEMS, SITE } from '../config/site';
       }
     </ul>
 
-    <!-- Acciones derecha: CTA + botón hamburguesa móvil -->
-    <div class="flex items-center gap-1.5">
+    <div class="flex min-w-0 shrink-0 items-center gap-[6px]">
       <button
         type="button"
         data-contact-action="whatsapp"
-        aria-label="Hablemos por WhatsApp"
-        class="group inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-full bg-lime px-4 text-xs font-semibold tracking-tight text-forest transition-colors duration-200 hover:bg-lime-hover md:min-h-[42px] md:px-5 md:text-sm"
+        aria-label="Escribir por WhatsApp"
+        class="group inline-flex min-h-[44px] cursor-pointer items-center gap-[6px] rounded-full bg-lime px-[14px] text-[min(0.875rem,17px)] font-semibold tracking-tight whitespace-nowrap text-forest transition-colors duration-200 hover:bg-lime-hover md:px-4.5 md:text-sm"
       >
-        <span>Hablemos</span>
+        <span>WhatsApp</span>
         <svg
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 16 16"
           fill="none"
-          class="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+          class="h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
           aria-hidden="true"
         >
           <path
@@ -76,7 +65,7 @@ import { NAV_ITEMS, SITE } from '../config/site';
         aria-label="Abrir menú de navegación"
         aria-expanded="false"
         aria-controls="mobile-nav-overlay"
-        class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-alabaster transition-colors duration-200 hover:bg-alabaster/10 md:hidden"
+        class="inline-flex h-[44px] w-[44px] shrink-0 cursor-pointer items-center justify-center rounded-full text-alabaster transition-colors duration-200 hover:bg-alabaster/10 md:hidden"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -97,7 +86,6 @@ import { NAV_ITEMS, SITE } from '../config/site';
   </nav>
 </header>
 
-<!-- Overlay de navegación móvil sólido #02261E con focus trap accesible -->
 <div
   id="mobile-nav-overlay"
   role="dialog"
@@ -108,33 +96,21 @@ import { NAV_ITEMS, SITE } from '../config/site';
   hidden
   class="fixed inset-0 z-50 flex flex-col justify-between bg-forest px-5 py-5 text-alabaster opacity-0 transition-opacity duration-200 md:hidden"
 >
-  <!-- Barra superior del overlay -->
-  <div class="flex items-center justify-between border-b border-alabaster/12 pb-4">
+  <div class="flex items-center justify-between border-b border-alabaster/14 pb-4">
     <a
       href="#inicio"
       data-mobile-nav-link
       aria-label={`${SITE.name} — Ir al inicio`}
       class="inline-flex min-h-[44px] items-center text-alabaster"
     >
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        viewBox="156 364 805 178"
-        fill="none"
-        class="h-[16px] w-auto"
-        aria-hidden="true"
-      >
-        <path
-          fill="currentColor"
-          d="M 716.18 529.92 C662.55,524.99 611.85,487.04 579.53,427.63 C576.27,421.63 574.47,419.21 573.95,420.13 C573.54,420.88 564.57,443.05 554.03,469.39 C543.48,495.73 533.79,519.69 532.48,522.64 L 530.11 528.00 L 509.22 528.00 C497.73,528.00 488.09,527.76 487.79,527.46 C487.26,526.93 497.85,502.50 535.27,418.00 L 553.64 376.50 L 574.76 376.23 L 595.87 375.96 L 598.63 382.23 C606.33,399.77 618.63,421.03 629.35,435.36 C637.74,446.57 655.80,464.93 665.91,472.54 C681.26,484.09 700.36,491.92 718.62,494.17 C735.84,496.28 749.98,492.35 760.56,482.50 C763.23,480.01 765.77,478.09 766.19,478.24 C767.59,478.71 792.00,501.12 792.00,501.93 C792.00,502.36 789.64,505.08 786.75,507.97 C769.70,525.06 745.42,532.61 716.18,529.92 ZM 870.00 529.96 C846.40,527.14 826.47,513.96 817.87,495.50 C811.60,482.02 811.62,482.22 811.24,426.75 L 810.90 376.00 L 832.45 376.00 L 854.00 376.00 L 854.00 422.89 C854.00,466.77 854.13,470.20 855.98,476.19 C858.48,484.31 863.44,490.23 869.76,492.67 C876.66,495.33 890.12,495.14 895.50,492.30 C902.91,488.38 907.74,481.30 909.88,471.20 C910.61,467.73 911.00,450.39 911.00,420.95 L 911.00 376.00 L 932.05 376.00 L 953.10 376.00 L 952.74 426.75 C952.34,483.20 952.45,482.16 945.20,497.00 C933.68,520.58 903.22,533.93 870.00,529.96 ZM 234.50 529.35 C206.13,524.81 182.61,508.72 172.07,486.64 C166.48,474.93 164.56,465.92 164.59,451.50 C164.62,435.82 166.29,428.17 172.44,415.50 C181.52,396.78 198.30,383.16 220.69,376.34 C228.57,373.94 231.14,373.65 245.00,373.60 C262.90,373.54 269.67,374.88 282.50,381.02 C290.78,384.99 303.02,394.29 305.12,398.22 C306.24,400.31 305.49,401.25 293.94,412.17 L 281.57 423.88 L 276.29 418.89 C258.60,402.16 229.91,403.39 214.73,421.52 C200.86,438.10 201.96,466.79 217.05,481.94 C227.41,492.33 240.49,496.52 260.00,495.68 C285.37,494.58 303.65,486.18 319.66,468.28 C334.63,451.53 343.15,443.68 350.60,439.77 C362.56,433.50 366.92,432.83 399.73,432.28 L 428.97 431.78 L 429.23 403.64 L 429.50 375.50 L 450.25 375.23 L 471.00 374.96 L 471.00 451.48 L 471.00 528.00 L 450.00 528.00 L 429.00 528.00 L 429.00 497.50 L 429.00 467.00 L 406.75 467.01 C370.76,467.02 368.44,467.79 354.42,484.52 C334.93,507.78 314.70,520.04 284.13,527.14 C277.53,528.68 271.04,529.23 256.50,529.49 C246.05,529.67 236.15,529.61 234.50,529.35 ZM 326.67 527.33 C326.30,526.97 326.00,525.70 326.00,524.51 C326.00,522.94 328.21,520.86 334.25,516.75 C341.92,511.54 357.38,496.75 364.80,487.52 L 368.00 483.54 L 368.00 505.77 L 368.00 528.00 L 347.67 528.00 C336.48,528.00 327.03,527.70 326.67,527.33 ZM 682.97 459.30 C669.00,451.53 657.82,440.42 654.49,430.98 C650.74,420.34 653.69,410.69 664.08,399.58 C680.01,382.54 698.41,374.36 723.22,373.27 C742.70,372.42 757.30,375.52 771.70,383.58 C778.35,387.29 792.06,399.36 791.92,401.37 C791.88,401.99 785.95,407.76 778.75,414.20 L 765.66 425.90 L 759.88 420.55 C749.23,410.69 735.97,406.58 722.43,408.94 C708.24,411.41 698.15,418.86 691.96,431.44 C688.03,439.40 687.01,448.02 688.96,456.73 C689.63,459.71 690.01,462.32 689.81,462.52 C689.61,462.73 686.53,461.28 682.97,459.30 ZM 326.24 410.25 L 326.50 375.50 L 347.25 375.23 L 368.00 374.96 L 368.00 399.01 C368.00,417.41 367.71,423.14 366.75,423.40 C350.14,427.82 341.64,431.92 333.13,439.62 C329.86,442.58 326.91,445.00 326.58,445.00 C326.25,445.00 326.09,429.36 326.24,410.25 Z"
-        />
-      </svg>
+      <ChacuWordmark class="h-[15px] w-auto" />
     </a>
 
     <button
       id="mobile-menu-close"
       type="button"
       aria-label="Cerrar menú de navegación"
-      class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-alabaster/16 text-alabaster transition-colors duration-200 hover:bg-alabaster/10"
+      class="inline-flex h-[44px] w-[44px] shrink-0 cursor-pointer items-center justify-center rounded-full border border-alabaster/18 text-alabaster transition-colors duration-200 hover:bg-alabaster/10"
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -153,8 +129,7 @@ import { NAV_ITEMS, SITE } from '../config/site';
     </button>
   </div>
 
-  <!-- Enlaces editoriales -->
-  <nav aria-label="Navegación móvil" class="my-auto py-8">
+  <nav aria-label="Navegación móvil" class="my-auto py-6">
     <ul class="flex flex-col divide-y divide-alabaster/10">
       {
         NAV_ITEMS.map((item, idx) => (
@@ -162,12 +137,12 @@ import { NAV_ITEMS, SITE } from '../config/site';
             <a
               href={item.href}
               data-mobile-nav-link
-              class="group flex min-h-[60px] items-baseline justify-between py-3 transition-colors duration-200 hover:text-lime"
+              class="group flex min-h-[56px] items-baseline justify-between py-3 transition-colors duration-200 hover:text-lime"
             >
               <span class="font-display text-3xl font-semibold tracking-tight">
                 {item.label}
               </span>
-              <span class="font-mono text-xs tracking-[0.14em] text-aqua/80 tabular-nums">
+              <span class="font-mono text-xs tracking-[0.14em] text-aqua/85 tabular-nums">
                 0{idx + 1} /
               </span>
             </a>
@@ -177,14 +152,14 @@ import { NAV_ITEMS, SITE } from '../config/site';
     </ul>
   </nav>
 
-  <!-- Pie de contacto directo -->
-  <div class="flex flex-col gap-4 border-t border-alabaster/12 pt-5">
+  <div class="flex flex-col gap-3 border-t border-alabaster/14 pt-5">
     <button
       type="button"
       data-contact-action="whatsapp"
+      data-mobile-close-on-click
       class="inline-flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-lime px-6 text-sm font-semibold text-forest transition-colors duration-200 hover:bg-lime-hover"
     >
-      <span>Hablemos por WhatsApp</span>
+      <span>Escribir por WhatsApp</span>
       <svg
         xmlns="http://www.w3.org/2000/svg"
         viewBox="0 0 16 16"
@@ -202,12 +177,13 @@ import { NAV_ITEMS, SITE } from '../config/site';
       </svg>
     </button>
 
-    <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-alabaster/65">
+    <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-alabaster/70">
       <span>{SITE.location}</span>
       <button
         type="button"
         data-contact-action="email"
-        class="cursor-pointer uppercase transition-colors hover:text-lime"
+        data-mobile-close-on-click
+        class="-ml-2 inline-flex min-h-[44px] cursor-pointer items-center px-2 uppercase transition-colors hover:text-lime sm:ml-0"
       >
         Enviar correo ↗
       </button>
@@ -238,7 +214,8 @@ import { NAV_ITEMS, SITE } from '../config/site';
       if (isOpen) return;
       isOpen = true;
       const active = document.activeElement as HTMLElement | null;
-      lastFocused = active && active !== document.body && active !== document.documentElement ? active : trigger;
+      lastFocused =
+        active && active !== document.body && active !== document.documentElement ? active : trigger;
 
       overlay.hidden = false;
       overlay.setAttribute('aria-hidden', 'false');
@@ -282,8 +259,8 @@ import { NAV_ITEMS, SITE } from '../config/site';
     trigger.addEventListener('click', openMenu);
     closeBtn.addEventListener('click', () => closeMenu(true));
 
-    overlay.querySelectorAll<HTMLAnchorElement>('[data-mobile-nav-link]').forEach((link) => {
-      link.addEventListener('click', () => closeMenu(false));
+    overlay.querySelectorAll<HTMLElement>('[data-mobile-nav-link], [data-mobile-close-on-click]').forEach((el) => {
+      el.addEventListener('click', () => closeMenu(false));
     });
 
     document.addEventListener('keydown', (event) => {
@@ -320,5 +297,50 @@ import { NAV_ITEMS, SITE } from '../config/site';
         closeMenu(false);
       }
     });
+  }
+
+  const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]'));
+  const observedSections = navLinks
+    .map((link) => {
+      const id = link.dataset.navTarget;
+      const el = id ? document.getElementById(id) : null;
+      return el ? { id, el, link } : null;
+    })
+    .filter((item): item is { id: string; el: HTMLElement; link: HTMLAnchorElement } => Boolean(item));
+
+  if (observedSections.length > 0) {
+    let rafPending = false;
+
+    const updateActiveNav = () => {
+      rafPending = false;
+      const probeY = window.innerHeight * 0.32;
+      let activeId: string | null = null;
+
+      for (const { id, el } of observedSections) {
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= probeY && rect.bottom > probeY) {
+          activeId = id;
+          break;
+        }
+      }
+
+      observedSections.forEach(({ id, link }) => {
+        if (id === activeId) {
+          link.setAttribute('aria-current', 'location');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      });
+    };
+
+    const onScrollOrResize = () => {
+      if (rafPending) return;
+      rafPending = true;
+      window.requestAnimationFrame(updateActiveNav);
+    };
+
+    window.addEventListener('scroll', onScrollOrResize, { passive: true });
+    window.addEventListener('resize', onScrollOrResize, { passive: true });
+    updateActiveNav();
   }
 </script>

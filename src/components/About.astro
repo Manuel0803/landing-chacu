@@ -9,7 +9,6 @@ import { ABOUT_FACTS, TEAM_MEMBERS } from '../config/site';
   class="relative overflow-x-clip bg-alabaster pt-28 pb-24 text-forest sm:pt-32 sm:pb-28 lg:pt-36 lg:pb-32"
 >
   <div class="mx-auto w-full max-w-6xl px-5 sm:px-8">
-    <!-- Encabezado editorial -->
     <div class="max-w-3xl">
       <p class="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-forest-muted sm:text-xs">
         04 <span class="font-bold text-forest" aria-hidden="true">/</span> NOSOTROS
@@ -19,26 +18,23 @@ import { ABOUT_FACTS, TEAM_MEMBERS } from '../config/site';
       </h2>
     </div>
 
-    <!-- Layout editorial en 2 bloques -->
     <div class="mt-12 grid grid-cols-1 gap-12 sm:mt-16 lg:grid-cols-12 lg:items-start lg:gap-10 xl:gap-14">
-      <!-- Bloque izquierdo: Manifiesto directo -->
       <div class="lg:col-span-5">
         <div class="space-y-4 text-base leading-relaxed text-forest-muted sm:text-[1.0625rem]">
           <p>
             En Chacú no hay ejecutivos de cuenta ni teléfonos descompuestos. La persona que te escucha en la primera reunión es la misma que diseña la interfaz, arma la arquitectura y escribe el código de tu sistema.
           </p>
           <p>
-            Somos dos desarrolladores de Resistencia, Chaco, que diseñamos, programamos y dejamos andando tu software de punta a punta — desde una landing pensada para vender hasta un sistema operativo o un SaaS propio en producción.
+            Somos dos desarrolladores de Resistencia, Chaco, que diseñamos, programamos y dejamos andando tu software de punta a punta — desde una landing pensada para vender hasta un sistema de gestión a medida o un SaaS propio en producción.
           </p>
         </div>
 
-        <!-- 3 datos reales sobrios en mono / línea fina -->
         <ul class="mt-8 divide-y divide-forest/14 border-t border-b border-forest/14" aria-label="Datos del estudio">
           {
             ABOUT_FACTS.map((fact, idx) => (
               <li class="flex items-center justify-between gap-4 py-3.5 font-mono text-[11px] font-medium uppercase tracking-[0.11em] text-forest sm:text-xs">
                 <span>{fact}</span>
-                <span class="shrink-0 text-forest-muted/80 tabular-nums" aria-hidden="true">
+                <span class="shrink-0 text-forest-muted/85 tabular-nums" aria-hidden="true">
                   0{idx + 1}
                 </span>
               </li>
@@ -47,52 +43,48 @@ import { ABOUT_FACTS, TEAM_MEMBERS } from '../config/site';
         </ul>
       </div>
 
-      <!-- Bloque derecho: 2 credenciales editoriales de los founders -->
       <div data-about-grid class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:col-span-7">
         {
           TEAM_MEMBERS.map((member, index) => (
             <article
               data-about-card
               data-surface="dark"
-              class="group flex flex-col rounded-2xl border border-forest bg-forest p-4 text-alabaster shadow-[0_20px_46px_-28px_rgba(2,38,30,0.55)] will-change-transform sm:p-5"
+              class="group flex flex-col justify-between rounded-2xl border border-forest bg-forest p-4 text-alabaster shadow-[0_20px_46px_-28px_rgba(2,38,30,0.55)] sm:p-5"
             >
-              <!-- Ranura superior minimalista tipo pase/credencial -->
-              <div class="mb-4 flex items-center justify-between gap-3">
-                <span class="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-alabaster/70 tabular-nums">
-                  CHACU / 0{index + 1}
-                </span>
-                <span
-                  aria-hidden="true"
-                  class="h-2 w-12 rounded-full border border-alabaster/18 bg-alabaster/12"
-                ></span>
-                <span class="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-lime">
-                  FOUNDER
-                </span>
+              <div>
+                <div class="mb-3.5 flex items-center justify-between gap-3 border-b border-alabaster/12 pb-3">
+                  <span class="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-alabaster/72 tabular-nums">
+                    CHACU / 0{index + 1}
+                  </span>
+                  <span class="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-lime">
+                    SOCIO FUNDADOR
+                  </span>
+                </div>
+
+                <div class="aspect-square w-full overflow-hidden rounded-xl border border-alabaster/14 bg-forest-elevated">
+                  <Image
+                    src={member.photo}
+                    alt={`Retrato de ${member.name}, ${member.role} en Chacú.io`}
+                    widths={[360, 640]}
+                    sizes="(max-width: 639px) 88vw, (max-width: 1023px) 44vw, 310px"
+                    loading="lazy"
+                    class="h-full w-full object-cover object-top contrast-[1.03] saturate-[0.94]"
+                  />
+                </div>
+
+                <div class="mt-4">
+                  <h3 class="font-display text-xl font-semibold leading-tight tracking-[-0.015em] text-alabaster sm:text-[1.35rem]">
+                    {member.name}
+                  </h3>
+                  <p class="mt-1 font-mono text-[10.5px] font-medium uppercase tracking-[0.1em] text-lime">
+                    {member.role}
+                  </p>
+                  <p class="mt-3 text-sm leading-relaxed text-alabaster/80">
+                    {member.bio}
+                  </p>
+                </div>
               </div>
 
-              <!-- Foto rectangular nítida -->
-              <div class="aspect-square w-full overflow-hidden rounded-xl border border-alabaster/14 bg-forest-elevated">
-                <Image
-                  src={member.photo}
-                  alt={`Retrato de ${member.name}, ${member.role} en Chacú.io`}
-                  widths={[360, 640]}
-                  sizes="(max-width: 639px) 88vw, (max-width: 1023px) 44vw, 310px"
-                  loading="lazy"
-                  class="h-full w-full object-cover object-top"
-                />
-              </div>
-
-              <!-- Identidad -->
-              <div class="mt-4">
-                <h3 class="font-display text-xl font-semibold leading-tight tracking-[-0.015em] text-alabaster sm:text-[1.35rem]">
-                  {member.name}
-                </h3>
-                <p class="mt-1 font-mono text-[11px] font-medium uppercase tracking-[0.11em] text-lime">
-                  {member.role}
-                </p>
-              </div>
-
-              <!-- Links reales táctiles >= 44px -->
               <div class="mt-5 grid grid-cols-2 gap-2.5 border-t border-alabaster/14 pt-4">
                 <a
                   href={member.socials.linkedin}
@@ -177,7 +169,6 @@ import { ABOUT_FACTS, TEAM_MEMBERS } from '../config/site';
 
   const mm = gsap.matchMedia();
 
-  // Desktop (>= 1024px): entrada con balanceo pendular súper sutil y reacción leve en hover
   mm.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {
     if (!gridEl || cards.length === 0) return;
 
@@ -252,7 +243,6 @@ import { ABOUT_FACTS, TEAM_MEMBERS } from '../config/site';
     };
   });
 
-  // Móvil (< 1024px): entrada limpia de opacidad/traslación sin balanceo
   mm.add('(max-width: 1023px) and (prefers-reduced-motion: no-preference)', () => {
     if (!gridEl || cards.length === 0) return;
 

@@ -23,11 +23,13 @@ export interface ProjectItem {
   title: string;
   category: string;
   summary: string;
+  outcome: string;
   description: string;
   url: string;
   tags: string[];
   image?: ImageMetadata;
   imageAlt?: string;
+  imagePosition?: string;
   featured?: boolean;
   badge?: string;
 }
@@ -61,29 +63,28 @@ export const SITE = {
   shortName: 'CHACU',
   title: 'Chacú.io — Sistemas Web, SaaS & Producto Digital | Resistencia, Chaco',
   description:
-    'Estudio de producto y desarrollo de software en Resistencia, Chaco, Argentina. Diseñamos y programamos sistemas a medida, plataformas SaaS y webs que convierten, con trato directo con sus founders.',
+    'Estudio de producto y desarrollo de software en Resistencia, Chaco, Argentina. Diseñamos y programamos sistemas a medida, plataformas SaaS y webs que convierten, con trato directo con sus desarrolladores.',
   lang: 'es-AR',
   location: 'Resistencia, Chaco, Argentina',
-  eyebrow: 'RESISTENCIA, AR / PRODUCT & SOFTWARE STUDIO',
-  email: 'chacochacu.io@gmail.com',
-  whatsapp: {
-    display: '+54 9 362 401-4034',
-    number: '5493624014034',
-    url: 'https://wa.me/5493624014034?text=Hola%20Chac%C3%BA%2C%20quiero%20consultarles%20por%20un%20proyecto.',
+  eyebrow: 'RESISTENCIA, CHACO · ESTUDIO DE PRODUCTO Y SOFTWARE',
+  // Partes ensambladas en cliente para evitar exponer teléfono/email en el HTML estático
+  contactParts: {
+    waPrefix: ['https://', 'wa', '.me/'] as const,
+    waPhone: ['549', '362', '401', '4034'] as const,
+    waMessage: 'Hola Chacú, quiero consultarles por un proyecto.',
+    emailLocal: ['chaco', 'chacu', '.io'] as const,
+    emailDomain: ['gmail', 'com'] as const,
+    mailScheme: ['mai', 'lto:'] as const,
   },
   socials: {
     linkedin: 'https://www.linkedin.com/in/chacu-io',
     instagram: 'https://www.instagram.com/chacu.io',
   },
-  /**
-   * Configuración rescatada del formulario EmailJS (Ronda 3).
-   * Mantiene compatibilidad con variables VITE_* previas y PUBLIC_* de Astro.
-   */
   emailJs: {
     envVars: {
-      serviceId: ['PUBLIC_EMAIL_SERVICE_ID', 'VITE_EMAIL_SERVICE_ID'] as const,
-      templateId: ['PUBLIC_EMAIL_TEMPLATE_ID', 'VITE_EMAIL_TEMPLATE_ID'] as const,
-      publicKey: ['PUBLIC_EMAIL_PUBLIC_KEY', 'VITE_EMAIL_PUBLIC_KEY'] as const,
+      serviceId: 'PUBLIC_EMAIL_SERVICE_ID',
+      templateId: 'PUBLIC_EMAIL_TEMPLATE_ID',
+      publicKey: 'PUBLIC_EMAIL_PUBLIC_KEY',
     },
     fields: {
       name: 'user_name',
@@ -93,6 +94,7 @@ export const SITE = {
     },
     cooldownMs: 60 * 60 * 1000,
     rateLimitStorageKey: 'lastEmailSent',
+    draftStorageKey: 'chacu_contact_draft',
   },
   brandAssets: {
     mark: '/brand/chacu-mark.svg',
@@ -105,6 +107,7 @@ export const NAV_ITEMS: NavItem[] = [
   { label: 'Proyectos', href: '#proyectos' },
   { label: 'Proceso', href: '#proceso' },
   { label: 'Nosotros', href: '#nosotros' },
+  { label: 'Contacto', href: '#contacto' },
 ];
 
 export const FOOTER_NAV_ITEMS: NavItem[] = [
@@ -118,7 +121,7 @@ export const FOOTER_NAV_ITEMS: NavItem[] = [
 
 export const ABOUT_FACTS = [
   'RESISTENCIA, CHACO · AR',
-  'TRATO DIRECTO CON FOUNDERS',
+  'TRATO DIRECTO CON QUIENES PROGRAMAN',
   'SISTEMAS A MEDIDA & SAAS',
 ] as const;
 
@@ -126,6 +129,7 @@ export const PROJECT_TYPES = [
   'Sistema a medida',
   'Web / E-commerce',
   'Automatización',
+  'Diseño UI/UX',
   'Otro',
 ] as const;
 
@@ -134,7 +138,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     number: '01',
     question: '¿Cómo arrancamos un proyecto?',
     answer:
-      'Reunión corta sin compromiso para entender cómo operás hoy y qué problema querés resolver; te presentamos una propuesta clara con alcance y etapas, y recién cuando estás de acuerdo avanzamos.',
+      'Coordinamos una reunión corta sin compromiso para entender cómo operás hoy y qué problema querés resolver; te presentamos una propuesta clara con alcance y etapas, y recién cuando estás de acuerdo avanzamos.',
   },
   {
     number: '02',
@@ -156,6 +160,12 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     number: '05',
+    question: '¿Cómo presupuestan y cuánto suele llevar un proyecto?',
+    answer:
+      'Cada presupuesto se arma a medida según el alcance real que ordenamos en la primera charla sin costo. Te pasamos un valor cerrado por etapas y un cronograma realista antes de arrancar, sin sorpresas ni letra chica.',
+  },
+  {
+    number: '06',
     question: '¿Ya tengo que tener todo definido antes de escribirles?',
     answer:
       'No hace falta; con contarnos el problema que querés resolver hoy alcanza para ordenar el alcance y definir prioridades juntos en la primera charla.',
@@ -206,6 +216,7 @@ export const PROJECTS: ProjectItem[] = [
     category: 'Producto SaaS Propio',
     badge: 'PRODUCTO PROPIO / EN PRODUCCIÓN',
     summary: 'Gestión integral de gimnasios: socios, cuotas, vencimientos y cobros sin planillas.',
+    outcome: 'Control diario de socios, vencimientos y caja sin depender de planillas.',
     description:
       'Plataforma SaaS propia en producción para que gimnasios y centros de entrenamiento organicen socios, planes, vencimientos y cobros diarios desde un solo panel, sin planillas ni desorden.',
     url: 'https://www.chacugym.com/',
@@ -217,48 +228,56 @@ export const PROJECTS: ProjectItem[] = [
     title: 'Clínica Modelo Veterinaria',
     category: 'Sistema Web & Landing',
     summary: 'Gestión veterinaria de pacientes, historias clínicas y stock.',
+    outcome: 'Historias clínicas, pacientes y control de stock centralizados en un solo sistema.',
     description:
       'Landing page y sistema de gestión veterinaria orientado a la administración de pacientes, historias clínicas y control de stock.',
     url: 'https://clinicamodeloveterinaria.site/',
     tags: ['React', 'Spring Boot', 'PostgreSQL', 'Nginx'],
     image: clinicaModeloImg,
     imageAlt: 'Interfaz web de Clínica Modelo Veterinaria desarrollada por Chacú.io',
+    imagePosition: 'object-top',
   },
   {
     id: 'vivir-plenamente',
     title: 'Vivir Plenamente',
     category: 'Portal Web & Rediseño',
     summary: 'Rediseño de plataforma digital y portal periodístico con foco en accesibilidad y velocidad.',
+    outcome: 'Navegación clara, lectura accesible y carga veloz para lectores y familias.',
     description:
       'Rediseño completo de la plataforma digital y portal periodístico orientado a personas mayores, familias y profesionales, con foco en accesibilidad, velocidad y navegación clara.',
     url: 'https://www.vivirplenamente.com.ar/',
     tags: ['Astro', 'React', 'Accesibilidad'],
     image: vivirPlenamenteImg,
     imageAlt: 'Interfaz web rediseñada de Vivir Plenamente desarrollada por Chacú.io',
+    imagePosition: 'object-top',
   },
   {
     id: 'casamiento-pyd',
     title: 'Invitación & Gestión de Invitados — Pao & Dani',
     category: 'Landing Interactiva',
     summary: 'Invitación digital y confirmación conectada en tiempo real.',
+    outcome: 'Confirmación de asistencia sincronizada en tiempo real sin planillas manuales.',
     description:
       'Invitación digital interactiva con confirmación de asistencia conectada en tiempo real para organizar invitados sin planillas manuales.',
     url: 'https://paoydani.netlify.app/',
     tags: ['React', 'Google Sheets API'],
     image: casamientoImg,
     imageAlt: 'Landing interactiva de invitación y gestión de invitados desarrollada por Chacú.io',
+    imagePosition: 'object-center',
   },
   {
     id: 'pulso-digital',
     title: 'Pulso Digital — Portal de Robótica',
     category: 'Aplicación Web',
     summary: 'Portal editorial y gestor de contenidos orientado a robótica.',
+    outcome: 'Publicación autónoma de artículos y administración editorial desde panel propio.',
     description:
       'Portal de noticias web orientado a la robótica con panel de administración de contenidos e interfaz interactiva.',
     url: 'https://pulsodigital.pythonanywhere.com/',
     tags: ['Django', 'Python'],
     image: informatorioImg,
     imageAlt: 'Portal de noticias sobre robótica Pulso Digital desarrollado por Chacú.io',
+    imagePosition: 'object-left-top',
   },
 ];
 
@@ -267,7 +286,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
     number: '01',
     title: 'Reunión',
     description:
-      'Nos contás cómo operás hoy y detectamos exactamente qué resolver.',
+      'Charla corta sin compromiso donde nos contás cómo operás hoy y detectamos exactamente qué resolver.',
   },
   {
     number: '02',
@@ -293,8 +312,8 @@ export const TEAM_MEMBERS: TeamMember[] = [
   {
     id: 'juan-pablo-bolanio',
     name: 'Juan Pablo Bolanio',
-    role: 'Co-Founder & Developer',
-    bio: 'Full Stack Developer especializado en Java, Spring Boot, Node.js y React. Enfocado en construir aplicaciones sólidas y mantenibles, transformando necesidades en productos funcionales y bien diseñados.',
+    role: 'Co-fundador & Desarrollador Full Stack',
+    bio: 'Especializado en backend y arquitectura web (Java, Spring Boot, Node.js y React), enfocado en sistemas sólidos, rápidos y fáciles de mantener.',
     photo: juampiPhoto,
     socials: {
       linkedin: 'https://www.linkedin.com/in/bolaniojuanpablo',
@@ -304,8 +323,8 @@ export const TEAM_MEMBERS: TeamMember[] = [
   {
     id: 'manuel-visnuk',
     name: 'Manuel Visñuk',
-    role: 'Co-Founder & Developer',
-    bio: 'Desarrollador Web Full Stack con foco en Java, Spring Boot, Node.js y React. Abarca desde el diseño conceptual en Figma hasta la implementación escalable, priorizando calidad de código y diseño centrado en el usuario.',
+    role: 'Co-fundador & Desarrollador Full Stack',
+    bio: 'Abarca desde el diseño de producto en Figma hasta el desarrollo full-stack en React, Node.js y Spring Boot, priorizando claridad de uso y calidad técnica.',
     photo: manuPhoto,
     socials: {
       linkedin: 'https://www.linkedin.com/in/manuelvisnuk',

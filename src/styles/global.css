@@ -1,7 +1,6 @@
 @import "tailwindcss";
 
 @theme {
-  /* Paleta editorial Chacú.io */
   --color-alabaster: #F2F7F9;
   --color-alabaster-subtle: #E5EFF2;
   --color-forest: #02261E;
@@ -11,12 +10,10 @@
   --color-lime-hover: #CEF77A;
   --color-aqua: #89C9C9;
 
-  /* Tipografías */
   --font-display: "Clash Display", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  /* Ritmo y radios */
   --radius-pill: 9999px;
   --ease-expo-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-editorial: cubic-bezier(0.76, 0, 0.24, 1);
@@ -24,9 +21,7 @@
 
 :root {
   color-scheme: light;
-  --border-light: rgba(2, 38, 30, 0.14);
-  --border-strong: rgba(2, 38, 30, 0.26);
-  --border-dark: rgba(242, 247, 249, 0.14);
+  --border-dark: color-mix(in oklab, var(--color-alabaster) 15%, transparent);
 }
 
 @layer base {
@@ -54,6 +49,7 @@
   h4 {
     font-family: var(--font-display);
     text-wrap: balance;
+    word-spacing: 0.055em;
   }
 
   ::selection {
@@ -72,7 +68,6 @@
     outline-color: var(--color-lime);
   }
 
-  /* Scrollbar alineado a la paleta */
   ::-webkit-scrollbar {
     width: 10px;
     height: 10px;
@@ -83,17 +78,23 @@
   }
 
   ::-webkit-scrollbar-thumb {
-    background: rgba(2, 38, 30, 0.24);
+    background: color-mix(in oklab, var(--color-forest) 24%, transparent);
     border-radius: 9999px;
     border: 2px solid var(--color-alabaster);
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(2, 38, 30, 0.42);
+    background: color-mix(in oklab, var(--color-forest) 42%, transparent);
   }
 }
 
-/* Lenis smooth scroll helpers */
+.chacu-grid-pattern {
+  background-image:
+    linear-gradient(to right, var(--color-aqua) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-aqua) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
 html.lenis,
 html.lenis body {
   height: auto;
@@ -117,7 +118,6 @@ html.is-scroll-locked body {
   touch-action: none;
 }
 
-/* Anti-FOUC del preloader: visible antes del primer pintado solo cuando introState="active" */
 #chacu-preloader {
   display: none;
 }
@@ -127,7 +127,6 @@ html[data-intro-state="revealing"] #chacu-preloader {
   display: block;
 }
 
-/* Mantiene las líneas del Hero listas debajo de la máscara mientras corre la intro */
 html[data-intro-state="active"] [data-hero-line] {
   transform: translateY(105%);
 }
@@ -137,7 +136,6 @@ html[data-intro-state="active"] [data-hero-fade] {
   transform: translateY(14px);
 }
 
-/* Ocultar scrollbar nativo en la tira táctil móvil */
 .no-scrollbar {
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -147,7 +145,6 @@ html[data-intro-state="active"] [data-hero-fade] {
   display: none;
 }
 
-/* Marquee GPU fluido solo en desktop (>= 768px) */
 @keyframes chacu-marquee {
   0% {
     transform: translate3d(0, 0, 0);
@@ -162,7 +159,7 @@ html[data-intro-state="active"] [data-hero-fade] {
     display: flex;
     width: max-content;
     will-change: transform;
-    animation: chacu-marquee 38s linear infinite;
+    animation: chacu-marquee 42s linear infinite;
   }
 
   .hero-marquee-viewport:hover .hero-marquee-track,
@@ -171,7 +168,11 @@ html[data-intro-state="active"] [data-hero-fade] {
   }
 }
 
-/* Hover y estados activos — Sección 01 / Servicios */
+[data-nav-link][aria-current="location"] {
+  color: var(--color-lime);
+  background-color: color-mix(in oklab, var(--color-alabaster) 8%, transparent);
+}
+
 @media (hover: hover) {
   [data-service-trigger]:hover [data-service-number] {
     color: var(--color-lime);
@@ -193,17 +194,16 @@ html[data-intro-state="active"] [data-hero-fade] {
 
 [data-service-item][data-open="true"] [data-service-icon-wrap] {
   border-color: var(--color-lime);
-  background-color: rgba(218, 252, 146, 0.1);
+  background-color: color-mix(in oklab, var(--color-lime) 12%, transparent);
   color: var(--color-lime);
 }
 
-/* Estados de activación — Sección 03 / Proceso */
 [data-process-step] [data-process-number] {
   transition: color 0.35s var(--ease-expo-out);
 }
 
 [data-process-step] [data-process-content] {
-  opacity: 0.42;
+  opacity: 0.84;
   transition: opacity 0.4s var(--ease-expo-out);
 }
 
@@ -218,10 +218,9 @@ html[data-intro-state="active"] [data-hero-fade] {
 [data-process-step][data-active="true"] [data-process-dot] {
   border-color: var(--color-lime);
   background-color: var(--color-lime);
-  box-shadow: 0 0 0 5px rgba(218, 252, 146, 0.16);
+  box-shadow: 0 0 0 5px color-mix(in oklab, var(--color-lime) 18%, transparent);
 }
 
-/* Hover y estados activos — Sección 05 / FAQ */
 @media (hover: hover) {
   [data-faq-trigger]:hover [data-faq-icon-wrap] {
     border-color: var(--color-forest);
@@ -237,6 +236,11 @@ html[data-intro-state="active"] [data-hero-fade] {
   border-color: var(--color-forest);
   background-color: var(--color-forest);
   color: var(--color-lime);
+}
+
+[data-contact-form] [aria-invalid="true"] {
+  border-bottom-color: var(--color-aqua);
+  box-shadow: 0 1px 0 0 var(--color-aqua);
 }
 
 @media (prefers-reduced-motion: reduce) {

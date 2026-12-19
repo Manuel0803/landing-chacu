@@ -1,21 +1,17 @@
-const WA_PARTS = ['549', '362', '401', '4034'] as const;
-const WA_PREFIX = ['https://', 'wa', '.me/'].join('');
-const WA_MESSAGE = 'Hola Chacú, quiero consultarles por un proyecto.';
+import { SITE } from '../config/site';
 
-const EMAIL_LOCAL_PARTS = ['chaco', 'chacu', '.io'] as const;
-const EMAIL_DOMAIN_PARTS = ['gmail', 'com'] as const;
-const MAIL_SCHEME = ['mai', 'lto:'].join('');
+const { waPrefix, waPhone, waMessage, emailLocal, emailDomain, mailScheme } = SITE.contactParts;
 
 export function getWhatsAppUrl(): string {
-  return `${WA_PREFIX}${WA_PARTS.join('')}?text=${encodeURIComponent(WA_MESSAGE)}`;
+  return `${waPrefix.join('')}${waPhone.join('')}?text=${encodeURIComponent(waMessage)}`;
 }
 
 export function getEmailAddress(): string {
-  return `${EMAIL_LOCAL_PARTS.join('')}@${EMAIL_DOMAIN_PARTS.join('.')}`;
+  return `${emailLocal.join('')}@${emailDomain.join('.')}`;
 }
 
 export function getMailtoUrl(): string {
-  return `${MAIL_SCHEME}${getEmailAddress()}`;
+  return `${mailScheme.join('')}${getEmailAddress()}`;
 }
 
 export function openWhatsApp(): void {
@@ -33,9 +29,7 @@ export async function copyEmailToClipboard(): Promise<boolean> {
     try {
       await navigator.clipboard.writeText(email);
       return true;
-    } catch {
-      // Fallback debajo si Clipboard API no está permitida en el contexto
-    }
+    } catch {}
   }
 
   try {

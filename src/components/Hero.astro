@@ -1,16 +1,15 @@
 ---
 import { Image } from 'astro:assets';
+import chacugymHeroImg from '../assets/media/chacugymhero.webp';
 import { HERO_ROTATING_PHRASES, PROJECTS, SITE } from '../config/site';
 ---
 
 <section
   id="inicio"
-  class="relative flex min-h-[100svh] flex-col justify-between bg-alabaster pt-26 pb-8 sm:pt-30 sm:pb-10 md:pt-32"
+  class="relative flex min-h-[100svh] flex-col justify-between bg-alabaster pt-24 pb-8 sm:pt-28 sm:pb-10 md:pt-28"
 >
-  <!-- Cabecera editorial principal -->
   <div class="mx-auto w-full max-w-6xl px-5 sm:px-8">
     <div class="max-w-4xl">
-      <!-- Micro-etiqueta editorial en JetBrains Mono (sin puntito verde) -->
       <p
         data-hero-fade
         class="font-mono text-[10px] font-medium uppercase tracking-[0.09em] text-forest-muted sm:text-xs sm:tracking-[0.14em]"
@@ -18,8 +17,11 @@ import { HERO_ROTATING_PHRASES, PROJECTS, SITE } from '../config/site';
         {SITE.eyebrow}
       </p>
 
-      <!-- H1 gigante en Clash Display con bloque rotativo sólido #02261E / #DAFC92 -->
-      <h1 class="mt-4 font-display font-semibold text-forest [word-spacing:0.06em] sm:mt-5">
+      <h1
+        data-hero-headline
+        tabindex="0"
+        class="mt-3.5 font-display font-semibold text-forest focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest sm:mt-4"
+      >
         <span class="sr-only">
           De una idea a sistemas a medida, plataformas SaaS y webs que convierten.
         </span>
@@ -28,23 +30,22 @@ import { HERO_ROTATING_PHRASES, PROJECTS, SITE } from '../config/site';
           <span
             data-hero-line
             aria-hidden="true"
-            class="block text-[clamp(2.35rem,9vw,5.15rem)] leading-[1.02] tracking-[-0.015em] will-change-transform"
+            class="block text-[clamp(2.25rem,8.8vw,4.9rem)] leading-[1.02] tracking-[-0.015em]"
           >
             De una idea a
           </span>
         </span>
 
-        <span class="mt-2 block overflow-hidden pb-1 sm:mt-2.5">
+        <span class="mt-1.5 block overflow-hidden pb-1 sm:mt-2">
           <span
             data-hero-line
             aria-hidden="true"
-            class="inline-flex max-w-full align-bottom will-change-transform"
+            class="inline-flex max-w-full align-bottom"
           >
             <span
               data-hero-pill
-              class="relative inline-flex max-w-full items-center overflow-hidden rounded-xl bg-forest px-3.5 py-2 text-[clamp(1.42rem,6vw,4.35rem)] leading-[1.08] tracking-[-0.012em] text-lime sm:rounded-2xl sm:px-5 sm:py-2.5"
+              class="relative inline-flex max-w-full items-center overflow-hidden rounded-xl bg-forest px-3.5 py-2 text-[clamp(1.38rem,5.8vw,4.15rem)] leading-[1.08] tracking-[-0.012em] text-lime sm:rounded-2xl sm:px-5 sm:py-2.5"
             >
-              <!-- Referencia de altura invisible que acompaña la tipografía -->
               <span
                 aria-hidden="true"
                 class="invisible whitespace-nowrap select-none"
@@ -58,7 +59,7 @@ import { HERO_ROTATING_PHRASES, PROJECTS, SITE } from '../config/site';
                   <span
                     data-hero-phrase
                     class:list={[
-                      'absolute left-3.5 whitespace-nowrap will-change-transform sm:left-5',
+                      'absolute left-3.5 whitespace-nowrap sm:left-5',
                       index === 0 ? 'opacity-100' : 'opacity-0',
                     ]}
                   >
@@ -71,18 +72,16 @@ import { HERO_ROTATING_PHRASES, PROJECTS, SITE } from '../config/site';
         </span>
       </h1>
 
-      <!-- Bajada breve en Inter (voseo argentino) -->
       <p
         data-hero-fade
-        class="mt-5 max-w-[54ch] text-base leading-relaxed text-forest-muted sm:mt-6 sm:text-lg md:text-[1.125rem]"
+        class="mt-4 max-w-[58ch] text-base leading-relaxed text-forest-muted sm:mt-5 sm:text-lg md:text-[1.09rem]"
       >
-        Diseñamos y programamos software rápido, claro y hecho para operar de verdad — sin planillas ni vueltas.
+        Diseñamos y programamos software rápido, claro y hecho para operar de verdad — con trato directo con los dos desarrolladores, sin intermediarios ni vueltas.
       </p>
 
-      <!-- CTAs táctiles >= 44px -->
       <div
         data-hero-fade
-        class="mt-6 flex flex-col gap-3 sm:mt-7 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5"
+        class="mt-5 flex flex-col gap-3 sm:mt-6 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5"
       >
         <a
           href="#contacto"
@@ -131,136 +130,74 @@ import { HERO_ROTATING_PHRASES, PROJECTS, SITE } from '../config/site';
     </div>
   </div>
 
-  <!-- Tira visual inferior: proyectos reales + ChacuGym destacado -->
   <div
     data-hero-fade
-    class="mt-10 w-full border-t border-forest/12 pt-6 sm:mt-12 md:mt-12 md:pt-7"
+    class="mt-8 w-full border-t border-forest/12 pt-5 sm:mt-10 md:mt-8 md:pt-6"
   >
-    <div class="mx-auto mb-4 flex w-full max-w-6xl items-center justify-between gap-4 px-5 sm:mb-5 sm:px-8">
-      <p class="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-forest-muted">
+    <div class="mx-auto mb-3.5 flex w-full max-w-6xl items-center justify-between gap-4 px-5 sm:mb-4 sm:px-8">
+      <h2 class="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-forest-muted">
         PORTFOLIO / EN PRODUCCIÓN
-      </p>
-      <p class="hidden font-mono text-[11px] uppercase tracking-[0.12em] text-forest-muted/80 sm:block">
+      </h2>
+      <p class="hidden font-mono text-[11px] uppercase tracking-[0.12em] text-forest-muted/85 sm:block">
         SISTEMAS REALES &amp; PRODUCTO PROPIO
       </p>
     </div>
 
-    <!-- Viewport del showcase: scroll snap táctil en móvil / marquee GPU pausable en desktop -->
     <div class="hero-marquee-viewport relative w-full overflow-hidden">
-      <!-- Fades laterales sutiles en desktop -->
       <div
         aria-hidden="true"
-        class="pointer-events-none absolute inset-y-0 left-0 z-10 hidden w-16 bg-gradient-to-r from-alabaster to-transparent md:block lg:w-24"
+        class="pointer-events-none absolute inset-y-0 left-0 z-10 hidden w-12 bg-gradient-to-r from-alabaster to-transparent md:block lg:w-16"
       ></div>
       <div
         aria-hidden="true"
-        class="pointer-events-none absolute inset-y-0 right-0 z-10 hidden w-16 bg-gradient-to-l from-alabaster to-transparent md:block lg:w-24"
+        class="pointer-events-none absolute inset-y-0 right-0 z-10 hidden w-12 bg-gradient-to-l from-alabaster to-transparent md:block lg:w-16"
       ></div>
 
       <div
         class="hero-marquee-track no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 md:snap-none md:gap-0 md:overflow-visible md:px-0 md:pb-0"
       >
-        <!-- Grupo principal (visible en móvil y desktop) -->
         <div class="flex shrink-0 gap-4 md:gap-5 md:pr-5">
           {
-            PROJECTS.map((project, index) =>
-              project.featured ? (
+            PROJECTS.map((project, index) => {
+              const cardImage = project.featured ? chacugymHeroImg : project.image;
+              const cardAlt = project.featured
+                ? 'Captura de la plataforma ChacuGym desarrollada por Chacú.io'
+                : (project.imageAlt ?? project.title);
+              const cardLabel = project.badge ?? project.category;
+              const cardPosition = project.featured
+                ? 'object-center'
+                : (project.imagePosition ?? 'object-top');
+
+              return (
                 <a
-                  href={project.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-surface="dark"
-                  class="group relative flex w-[78vw] max-w-[330px] shrink-0 snap-center flex-col justify-between overflow-hidden rounded-2xl border border-forest bg-forest p-5 text-alabaster transition-colors duration-200 hover:bg-forest-elevated md:w-[390px] md:max-w-none md:p-6"
-                >
-                  <!-- Trama geométrica sutil de producto SaaS lista para reemplazar con captura real -->
-                  <div
-                    aria-hidden="true"
-                    class="pointer-events-none absolute inset-0 opacity-[0.07]"
-                    style="background-image: linear-gradient(to right, #89C9C9 1px, transparent 1px), linear-gradient(to bottom, #89C9C9 1px, transparent 1px); background-size: 28px 28px;"
-                  ></div>
-
-                  <div class="relative flex items-center justify-between gap-2">
-                    <span class="font-mono text-[10px] font-medium uppercase tracking-[0.11em] text-lime">
-                      {project.badge}
-                    </span>
-                    <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-alabaster/16 text-alabaster transition-colors duration-200 group-hover:border-lime group-hover:text-lime">
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        viewBox="0 0 16 16"
-                        fill="none"
-                        class="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                        aria-hidden="true"
-                      >
-                        <path
-                          d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25"
-                          stroke="currentColor"
-                          stroke-width="1.5"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                        />
-                      </svg>
-                    </span>
-                  </div>
-
-                  <!-- Esquema sobrio de módulos operativos (placeholder arquitectónico hasta sumar captura) -->
-                  <div class="relative my-4 rounded-xl border border-alabaster/12 bg-forest-elevated/80 p-3.5">
-                    <div class="flex items-center justify-between border-b border-alabaster/10 pb-2 font-mono text-[10px] uppercase tracking-[0.12em] text-aqua">
-                      <span>chacugym.com</span>
-                      <span>SAAS / LIVE</span>
-                    </div>
-                    <div class="mt-2.5 grid grid-cols-2 gap-2 font-mono text-[11px] text-alabaster/82">
-                      <div class="rounded-lg border border-alabaster/10 px-2.5 py-2">
-                        Socios activos
-                      </div>
-                      <div class="rounded-lg border border-alabaster/10 px-2.5 py-2">
-                        Cuotas &amp; cobros
-                      </div>
-                      <div class="rounded-lg border border-alabaster/10 px-2.5 py-2">
-                        Vencimientos
-                      </div>
-                      <div class="rounded-lg border border-lime/30 bg-lime/10 px-2.5 py-2 text-lime">
-                        Operación diaria
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="relative">
-                    <h2 class="font-display text-xl font-semibold tracking-tight text-alabaster sm:text-2xl">
-                      {project.title}
-                    </h2>
-                    <p class="mt-1 text-sm leading-snug text-alabaster/76">
-                      {project.summary}
-                    </p>
-                  </div>
-                </a>
-              ) : (
-                <a
-                  href={project.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="group flex w-[78vw] max-w-[330px] shrink-0 snap-center flex-col justify-between overflow-hidden rounded-2xl border border-forest/14 bg-alabaster-subtle/70 p-3.5 transition-colors duration-200 hover:border-forest/35 hover:bg-alabaster-subtle md:w-[390px] md:max-w-none md:p-4"
+                  href="#proyectos"
+                  aria-label={`Ver ${project.title} en la sección Proyectos`}
+                  class="group flex w-[78vw] max-w-[330px] shrink-0 snap-center flex-col justify-between overflow-hidden rounded-2xl border border-forest/14 bg-alabaster-subtle/70 p-3.5 transition-colors duration-200 hover:border-forest/35 hover:bg-alabaster-subtle md:w-[376px] md:max-w-none md:p-4"
                 >
                   <div class="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-forest/10 bg-forest/5">
-                    {project.image && (
+                    {cardImage && (
                       <Image
-                        src={project.image}
-                        alt={project.imageAlt ?? project.title}
-                        widths={[420, 780]}
-                        sizes="(max-width: 767px) 78vw, 390px"
+                        src={cardImage}
+                        alt={cardAlt}
+                        widths={[560, 960]}
+                        sizes="(max-width: 767px) 120vw, 560px"
                         loading={index <= 2 ? 'eager' : 'lazy'}
-                        class="h-full w-full object-cover object-top transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
+                        class:list={[
+                          'h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]',
+                          cardPosition,
+                        ]}
                       />
                     )}
                   </div>
 
-                  <div class="mt-3.5 flex items-start justify-between gap-3 px-0.5 pb-0.5">
+                  <div class="mt-3 flex items-start justify-between gap-3 px-0.5 pb-0.5">
                     <div class="min-w-0">
                       <p class="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-forest-muted">
-                        {project.category}
+                        {cardLabel}
                       </p>
-                      <h2 class="mt-1 truncate font-display text-lg font-semibold tracking-tight text-forest sm:text-xl">
+                      <h3 class="mt-0.5 line-clamp-1 font-display text-lg font-semibold tracking-tight text-forest sm:text-xl">
                         {project.title}
-                      </h2>
+                      </h3>
                       <p class="mt-1 line-clamp-2 text-sm leading-snug text-forest-muted">
                         {project.summary}
                       </p>
@@ -271,11 +208,11 @@ import { HERO_ROTATING_PHRASES, PROJECTS, SITE } from '../config/site';
                         xmlns="http://www.w3.org/2000/svg"
                         viewBox="0 0 16 16"
                         fill="none"
-                        class="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        class="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-y-0.5"
                         aria-hidden="true"
                       >
                         <path
-                          d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25"
+                          d="M8 3.25V12.75M8 12.75L4.25 9M8 12.75L11.75 9"
                           stroke="currentColor"
                           stroke-width="1.5"
                           stroke-linecap="round"
@@ -285,108 +222,49 @@ import { HERO_ROTATING_PHRASES, PROJECTS, SITE } from '../config/site';
                     </span>
                   </div>
                 </a>
-              )
-            )
+              );
+            })
           }
         </div>
 
-        <!-- Copia espejo para marquee continuo solo en desktop (oculta en móvil y para lectores de pantalla) -->
         <div aria-hidden="true" class="hidden shrink-0 gap-5 pr-5 md:flex">
           {
-            PROJECTS.map((project) =>
-              project.featured ? (
+            PROJECTS.map((project, index) => {
+              const cardImage = project.featured ? chacugymHeroImg : project.image;
+              const cardLabel = project.badge ?? project.category;
+              const cardPosition = project.featured
+                ? 'object-center'
+                : (project.imagePosition ?? 'object-top');
+
+              return (
                 <a
-                  href={project.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="#proyectos"
                   tabindex="-1"
-                  data-surface="dark"
-                  class="group relative flex w-[390px] shrink-0 flex-col justify-between overflow-hidden rounded-2xl border border-forest bg-forest p-6 text-alabaster transition-colors duration-200 hover:bg-forest-elevated"
-                >
-                  <div
-                    class="pointer-events-none absolute inset-0 opacity-[0.07]"
-                    style="background-image: linear-gradient(to right, #89C9C9 1px, transparent 1px), linear-gradient(to bottom, #89C9C9 1px, transparent 1px); background-size: 28px 28px;"
-                  ></div>
-
-                  <div class="relative flex items-center justify-between gap-2">
-                    <span class="font-mono text-[10px] font-medium uppercase tracking-[0.11em] text-lime">
-                      {project.badge}
-                    </span>
-                    <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-alabaster/16 text-alabaster transition-colors duration-200 group-hover:border-lime group-hover:text-lime">
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        viewBox="0 0 16 16"
-                        fill="none"
-                        class="h-3.5 w-3.5"
-                      >
-                        <path
-                          d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25"
-                          stroke="currentColor"
-                          stroke-width="1.5"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                        />
-                      </svg>
-                    </span>
-                  </div>
-
-                  <div class="relative my-4 rounded-xl border border-alabaster/12 bg-forest-elevated/80 p-3.5">
-                    <div class="flex items-center justify-between border-b border-alabaster/10 pb-2 font-mono text-[10px] uppercase tracking-[0.12em] text-aqua">
-                      <span>chacugym.com</span>
-                      <span>SAAS / LIVE</span>
-                    </div>
-                    <div class="mt-2.5 grid grid-cols-2 gap-2 font-mono text-[11px] text-alabaster/82">
-                      <div class="rounded-lg border border-alabaster/10 px-2.5 py-2">
-                        Socios activos
-                      </div>
-                      <div class="rounded-lg border border-alabaster/10 px-2.5 py-2">
-                        Cuotas &amp; cobros
-                      </div>
-                      <div class="rounded-lg border border-alabaster/10 px-2.5 py-2">
-                        Vencimientos
-                      </div>
-                      <div class="rounded-lg border border-lime/30 bg-lime/10 px-2.5 py-2 text-lime">
-                        Operación diaria
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="relative">
-                    <p class="font-display text-2xl font-semibold tracking-tight text-alabaster">
-                      {project.title}
-                    </p>
-                    <p class="mt-1 text-sm leading-snug text-alabaster/76">
-                      {project.summary}
-                    </p>
-                  </div>
-                </a>
-              ) : (
-                <a
-                  href={project.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  tabindex="-1"
-                  class="group flex w-[390px] shrink-0 flex-col justify-between overflow-hidden rounded-2xl border border-forest/14 bg-alabaster-subtle/70 p-4 transition-colors duration-200 hover:border-forest/35 hover:bg-alabaster-subtle"
+                  class="group flex w-[376px] shrink-0 flex-col justify-between overflow-hidden rounded-2xl border border-forest/14 bg-alabaster-subtle/70 p-4 transition-colors duration-200 hover:border-forest/35 hover:bg-alabaster-subtle"
                 >
                   <div class="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-forest/10 bg-forest/5">
-                    {project.image && (
+                    {cardImage && (
                       <Image
-                        src={project.image}
+                        src={cardImage}
                         alt=""
-                        widths={[420, 780]}
-                        sizes="390px"
-                        loading="lazy"
-                        class="h-full w-full object-cover object-top transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
+                        widths={[560, 960]}
+                        sizes="560px"
+                        loading={index <= 2 ? 'eager' : 'lazy'}
+                        decoding="async"
+                        class:list={[
+                          'h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]',
+                          cardPosition,
+                        ]}
                       />
                     )}
                   </div>
 
-                  <div class="mt-3.5 flex items-start justify-between gap-3 px-0.5 pb-0.5">
+                  <div class="mt-3 flex items-start justify-between gap-3 px-0.5 pb-0.5">
                     <div class="min-w-0">
                       <p class="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-forest-muted">
-                        {project.category}
+                        {cardLabel}
                       </p>
-                      <p class="mt-1 truncate font-display text-xl font-semibold tracking-tight text-forest">
+                      <p class="mt-0.5 line-clamp-1 font-display text-xl font-semibold tracking-tight text-forest">
                         {project.title}
                       </p>
                       <p class="mt-1 line-clamp-2 text-sm leading-snug text-forest-muted">
@@ -402,7 +280,7 @@ import { HERO_ROTATING_PHRASES, PROJECTS, SITE } from '../config/site';
                         class="h-3.5 w-3.5"
                       >
                         <path
-                          d="M4.5 11.5L11.5 4.5M11.5 4.5H5.75M11.5 4.5V10.25"
+                          d="M8 3.25V12.75M8 12.75L4.25 9M8 12.75L11.75 9"
                           stroke="currentColor"
                           stroke-width="1.5"
                           stroke-linecap="round"
@@ -412,8 +290,8 @@ import { HERO_ROTATING_PHRASES, PROJECTS, SITE } from '../config/site';
                     </span>
                   </div>
                 </a>
-              )
-            )
+              );
+            })
           }
         </div>
       </div>
@@ -425,6 +303,7 @@ import { HERO_ROTATING_PHRASES, PROJECTS, SITE } from '../config/site';
   import gsap from 'gsap';
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const headlineEl = document.querySelector<HTMLElement>('[data-hero-headline]');
   const heroLines = Array.from(document.querySelectorAll<HTMLElement>('[data-hero-line]'));
   const heroFades = Array.from(document.querySelectorAll<HTMLElement>('[data-hero-fade]'));
   const pillEl = document.querySelector<HTMLElement>('[data-hero-pill]');
@@ -433,13 +312,15 @@ import { HERO_ROTATING_PHRASES, PROJECTS, SITE } from '../config/site';
   let revealStarted = false;
   let rotatorTimer: number | null = null;
   let currentIndex = 0;
+  let rotatorPaused = false;
 
   function measurePillWidth(index: number): number | null {
     if (!pillEl || !phrases[index]) return null;
     const style = window.getComputedStyle(pillEl);
     const padX = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
     const phraseWidth = Math.ceil(phrases[index].getBoundingClientRect().width);
-    const parentWidth = pillEl.parentElement?.parentElement?.getBoundingClientRect().width ?? window.innerWidth;
+    const parentWidth =
+      pillEl.parentElement?.parentElement?.getBoundingClientRect().width ?? window.innerWidth;
     return Math.min(phraseWidth + padX + 2, Math.floor(parentWidth));
   }
 
@@ -471,8 +352,22 @@ import { HERO_ROTATING_PHRASES, PROJECTS, SITE } from '../config/site';
     const onResize = () => syncPillWidth(false);
     window.addEventListener('resize', onResize, { passive: true });
 
+    const pause = () => {
+      rotatorPaused = true;
+    };
+    const resume = () => {
+      rotatorPaused = false;
+    };
+
+    if (headlineEl) {
+      headlineEl.addEventListener('mouseenter', pause);
+      headlineEl.addEventListener('mouseleave', resume);
+      headlineEl.addEventListener('focusin', pause);
+      headlineEl.addEventListener('focusout', resume);
+    }
+
     const rotateNext = () => {
-      if (document.hidden) return;
+      if (document.hidden || rotatorPaused) return;
 
       const currentEl = phrases[currentIndex];
       const nextIndex = (currentIndex + 1) % phrases.length;
@@ -533,7 +428,7 @@ import { HERO_ROTATING_PHRASES, PROJECTS, SITE } from '../config/site';
         {
           opacity: 1,
           y: 0,
-          duration: 0.9,
+          duration: 0.75,
           ease: 'power3.out',
         },
         0
@@ -545,22 +440,22 @@ import { HERO_ROTATING_PHRASES, PROJECTS, SITE } from '../config/site';
       { yPercent: 105 },
       {
         yPercent: 0,
-        duration: 0.9,
-        stagger: 0.08,
+        duration: 0.78,
+        stagger: 0.07,
         ease: 'power3.out',
       },
-      0.06
+      0.04
     ).fromTo(
       lowerBlocks,
-      { opacity: 0, y: 18 },
+      { opacity: 0, y: 16 },
       {
         opacity: 1,
         y: 0,
-        duration: 0.9,
-        stagger: 0.08,
+        duration: 0.78,
+        stagger: 0.07,
         ease: 'power3.out',
       },
-      0.22
+      0.16
     );
   }
 

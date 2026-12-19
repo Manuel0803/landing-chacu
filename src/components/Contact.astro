@@ -10,7 +10,6 @@ import { PROJECT_TYPES, SITE } from '../config/site';
 >
   <div class="mx-auto w-full max-w-6xl px-5 sm:px-8">
     <div class="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:items-start lg:gap-12 xl:gap-16">
-      <!-- Izquierda: Conversación directa -->
       <div class="lg:col-span-6">
         <p class="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-alabaster/78 sm:text-xs">
           06 <span class="text-lime" aria-hidden="true">/</span> CONTACTO
@@ -21,11 +20,10 @@ import { PROJECT_TYPES, SITE } from '../config/site';
           <span class="mt-1 block text-lime">Charlemos.</span>
         </h2>
 
-        <p class="mt-5 max-w-[44ch] text-base leading-relaxed text-alabaster/80 sm:text-lg">
+        <p class="mt-5 max-w-[44ch] text-base leading-relaxed text-alabaster/82 sm:text-lg">
           Escribinos por WhatsApp para una respuesta directa o dejanos tu consulta acá.
         </p>
 
-        <!-- Botón pill protagonista de WhatsApp (ensamblado en cliente, sin número en HTML) -->
         <div class="mt-8">
           <button
             type="button"
@@ -49,18 +47,21 @@ import { PROJECT_TYPES, SITE } from '../config/site';
               />
             </svg>
           </button>
-          <p class="mt-3 font-mono text-[11px] uppercase tracking-[0.11em] text-alabaster/65">
+
+          <p class="mt-3.5 text-sm leading-relaxed text-alabaster/78">
+            Primera charla sin compromiso · Respondemos directo Juan Pablo o Manuel.
+          </p>
+          <p class="mt-1.5 font-mono text-[11px] uppercase tracking-[0.11em] text-alabaster/65">
             {SITE.location}
           </p>
         </div>
 
-        <!-- Acciones directas discretas (sin email literal en HTML) -->
-        <div class="mt-10 border-t border-alabaster/14 pt-6">
-          <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+        <div class="mt-9 border-t border-alabaster/14 pt-6">
+          <div class="flex flex-wrap items-center gap-3">
             <button
               type="button"
               data-contact-action="email"
-              class="group inline-flex min-h-[44px] cursor-pointer items-center gap-2 text-sm font-medium text-alabaster/88 transition-colors duration-200 hover:text-lime"
+              class="group inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-full border border-alabaster/20 px-4 text-sm font-medium text-alabaster/88 transition-colors duration-200 hover:border-lime hover:text-lime"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -108,7 +109,7 @@ import { PROJECT_TYPES, SITE } from '../config/site';
               type="button"
               data-contact-action="copy-email"
               data-copy-default="Copiar email"
-              class="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border border-alabaster/20 px-3.5 text-xs font-medium text-alabaster/80 transition-colors duration-200 hover:border-lime hover:text-lime data-[copied=true]:border-lime data-[copied=true]:text-lime"
+              class="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full border border-alabaster/20 px-4 text-xs font-medium text-alabaster/84 transition-colors duration-200 hover:border-lime hover:text-lime data-[copied=true]:border-lime data-[copied=true]:text-lime"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -144,87 +145,19 @@ import { PROJECT_TYPES, SITE } from '../config/site';
             aria-atomic="true"
             class="sr-only"
           ></span>
-
-          <div class="mt-2 flex flex-wrap items-center gap-x-5 gap-y-2">
-            <a
-              href={SITE.socials.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-alabaster/78 transition-colors duration-200 hover:text-lime"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="none"
-                class="h-4 w-4 shrink-0"
-                aria-hidden="true"
-              >
-                <rect
-                  x="3"
-                  y="3"
-                  width="18"
-                  height="18"
-                  rx="5"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                />
-                <circle
-                  cx="12"
-                  cy="12"
-                  r="4"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                />
-                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
-              </svg>
-              <span>Instagram</span>
-            </a>
-
-            <a
-              href={SITE.socials.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-alabaster/78 transition-colors duration-200 hover:text-lime"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="none"
-                class="h-4 w-4 shrink-0"
-                aria-hidden="true"
-              >
-                <path
-                  d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6ZM2 9h4v12H2Z"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-                <circle
-                  cx="4"
-                  cy="4"
-                  r="2"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                />
-              </svg>
-              <span>LinkedIn</span>
-            </a>
-          </div>
         </div>
       </div>
 
-      <!-- Derecha: Formulario editorial minimalista (EmailJS) -->
       <div class="lg:col-span-6 lg:pt-2">
         <form
           id="contact-form"
           data-contact-form
           data-cooldown-ms={String(SITE.emailJs.cooldownMs)}
           data-storage-key={SITE.emailJs.rateLimitStorageKey}
+          data-draft-key={SITE.emailJs.draftStorageKey}
           novalidate
           class="space-y-7"
         >
-          <!-- Honeypot anti-spam invisible -->
           <div class="hidden" aria-hidden="true">
             <label for="bot_field">No completar este campo</label>
             <input
@@ -240,83 +173,109 @@ import { PROJECT_TYPES, SITE } from '../config/site';
             <div>
               <label
                 for="user_name"
-                class="block font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-alabaster/85"
+                class="block font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-alabaster/88"
               >
-                Nombre
+                Nombre <span class="text-lime" aria-hidden="true">*</span>
               </label>
               <input
                 type="text"
                 id="user_name"
                 name="user_name"
                 autocomplete="name"
+                maxlength="120"
                 required
+                aria-required="true"
+                aria-describedby="error-user_name"
                 placeholder="Tu nombre"
-                class="mt-2 min-h-[46px] w-full border-0 border-b border-alabaster/25 bg-transparent px-0 py-2.5 text-[15px] text-alabaster placeholder:text-alabaster/52 transition-colors duration-200 focus:border-lime focus:outline-none focus-visible:outline-none"
+                class="mt-2 min-h-[46px] w-full rounded-sm border-0 border-b border-alabaster/28 bg-transparent px-0.5 py-2.5 text-[15px] text-alabaster placeholder:text-alabaster/52 transition-colors duration-200 outline-none focus:border-lime focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime"
               />
+              <p
+                id="error-user_name"
+                data-field-error="user_name"
+                class="mt-2 hidden items-start gap-1.5 text-xs leading-snug text-aqua"
+              ></p>
             </div>
 
             <div>
               <label
                 for="user_email"
-                class="block font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-alabaster/85"
+                class="block font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-alabaster/88"
               >
-                Email
+                Email <span class="text-lime" aria-hidden="true">*</span>
               </label>
               <input
                 type="email"
                 id="user_email"
                 name="user_email"
                 autocomplete="email"
+                maxlength="160"
                 required
+                aria-required="true"
+                aria-describedby="error-user_email"
                 placeholder="tu@email.com"
-                class="mt-2 min-h-[46px] w-full border-0 border-b border-alabaster/25 bg-transparent px-0 py-2.5 text-[15px] text-alabaster placeholder:text-alabaster/52 transition-colors duration-200 focus:border-lime focus:outline-none focus-visible:outline-none"
+                class="mt-2 min-h-[46px] w-full rounded-sm border-0 border-b border-alabaster/28 bg-transparent px-0.5 py-2.5 text-[15px] text-alabaster placeholder:text-alabaster/52 transition-colors duration-200 outline-none focus:border-lime focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime"
               />
+              <p
+                id="error-user_email"
+                data-field-error="user_email"
+                class="mt-2 hidden items-start gap-1.5 text-xs leading-snug text-aqua"
+              ></p>
             </div>
           </div>
 
-          <!-- Tipo de proyecto (pills opcionales) -->
           <fieldset>
-            <legend class="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-alabaster/85">
-              Tipo de proyecto <span class="text-alabaster/55">(opcional)</span>
+            <legend class="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-alabaster/88">
+              Tipo de proyecto <span class="text-alabaster/60">(opcional)</span>
             </legend>
-            <div class="mt-3 flex flex-wrap gap-2.5">
+            <input type="hidden" name="project_type" id="project_type_value" value="" />
+            <div class="mt-3 flex flex-wrap gap-2">
               {
-                PROJECT_TYPES.map((type, idx) => (
-                  <label class="cursor-pointer">
-                    <input
-                      type="radio"
-                      name="project_type"
-                      value={type}
-                      id={`project-type-${idx}`}
-                      class="peer sr-only"
-                    />
-                    <span class="inline-flex min-h-[44px] items-center rounded-full border border-alabaster/24 px-4 text-xs font-medium text-alabaster/85 transition-colors duration-200 hover:border-alabaster/55 peer-checked:border-lime peer-checked:bg-lime peer-checked:text-forest peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-lime sm:text-[13px]">
-                      {type}
-                    </span>
-                  </label>
+                PROJECT_TYPES.map((type) => (
+                  <button
+                    type="button"
+                    data-project-pill
+                    data-value={type}
+                    aria-pressed="false"
+                    class="inline-flex min-h-[44px] cursor-pointer items-center rounded-full border border-alabaster/24 px-4 text-xs font-medium text-alabaster/86 transition-colors duration-200 hover:border-alabaster/55 aria-pressed:border-lime aria-pressed:bg-lime aria-pressed:text-forest sm:text-[13px]"
+                  >
+                    {type}
+                  </button>
                 ))
               }
             </div>
           </fieldset>
 
           <div>
-            <label
-              for="message"
-              class="block font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-alabaster/85"
-            >
-              Contanos brevemente qué necesitás
-            </label>
+            <div class="flex items-baseline justify-between gap-2">
+              <label
+                for="message"
+                class="block font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-alabaster/88"
+              >
+                Contanos brevemente qué necesitás <span class="text-lime" aria-hidden="true">*</span>
+              </label>
+              <span id="hint-message" class="shrink-0 whitespace-nowrap font-mono text-[10px] text-alabaster/60">
+                Mín. 10 caracteres
+              </span>
+            </div>
             <textarea
               id="message"
               name="message"
               rows="2"
+              maxlength="2000"
               required
+              aria-required="true"
+              aria-describedby="hint-message error-message"
               placeholder="Contanos qué proceso querés ordenar o qué idea tenés en mente..."
-              class="mt-2 min-h-[72px] max-h-[260px] w-full resize-none overflow-hidden border-0 border-b border-alabaster/25 bg-transparent px-0 py-2.5 text-[15px] leading-relaxed text-alabaster placeholder:text-alabaster/52 transition-colors duration-200 focus:border-lime focus:outline-none focus-visible:outline-none"
+              class="mt-2 min-h-[72px] max-h-[260px] w-full resize-none overflow-hidden rounded-sm border-0 border-b border-alabaster/28 bg-transparent px-0.5 py-2.5 text-[15px] leading-relaxed text-alabaster placeholder:text-alabaster/52 transition-colors duration-200 outline-none focus:border-lime focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime"
             ></textarea>
+            <p
+              id="error-message"
+              data-field-error="message"
+              class="mt-2 hidden items-start gap-1.5 text-xs leading-snug text-aqua"
+            ></p>
           </div>
 
-          <div class="pt-1">
+          <div class="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">
             <button
               type="submit"
               data-contact-submit
@@ -339,9 +298,12 @@ import { PROJECT_TYPES, SITE } from '../config/site';
                 />
               </svg>
             </button>
+
+            <p class="font-mono text-[10.5px] uppercase tracking-[0.09em] text-alabaster/62">
+              <span class="text-lime" aria-hidden="true">*</span> Campos obligatorios
+            </p>
           </div>
 
-          <!-- Estados accesibles -->
           <div
             data-contact-status
             role="status"
@@ -368,29 +330,26 @@ import { PROJECT_TYPES, SITE } from '../config/site';
     const emailInput = form.querySelector<HTMLInputElement>('#user_email');
     const messageInput = form.querySelector<HTMLTextAreaElement>('#message');
     const honeypotInput = form.querySelector<HTMLInputElement>('#bot_field');
+    const projectTypeHidden = form.querySelector<HTMLInputElement>('#project_type_value');
+    const projectPills = Array.from(
+      form.querySelectorAll<HTMLButtonElement>('[data-project-pill]')
+    );
+
+    const errorSlots = {
+      user_name: form.querySelector<HTMLElement>('[data-field-error="user_name"]'),
+      user_email: form.querySelector<HTMLElement>('[data-field-error="user_email"]'),
+      message: form.querySelector<HTMLElement>('[data-field-error="message"]'),
+    };
 
     const cooldownMs = Number(form.dataset.cooldownMs ?? 3600000);
     const storageKey = form.dataset.storageKey ?? 'lastEmailSent';
+    const draftKey = form.dataset.draftKey ?? 'chacu_contact_draft';
     const MAX_TEXTAREA_HEIGHT = 260;
 
-    // Acceso literal por punto para que Vite reemplace las variables en build
-    const serviceId = (
-      import.meta.env.PUBLIC_EMAIL_SERVICE_ID ||
-      import.meta.env.VITE_EMAIL_SERVICE_ID ||
-      ''
-    ).trim();
-    const templateId = (
-      import.meta.env.PUBLIC_EMAIL_TEMPLATE_ID ||
-      import.meta.env.VITE_EMAIL_TEMPLATE_ID ||
-      ''
-    ).trim();
-    const publicKey = (
-      import.meta.env.PUBLIC_EMAIL_PUBLIC_KEY ||
-      import.meta.env.VITE_EMAIL_PUBLIC_KEY ||
-      ''
-    ).trim();
-
-    let resetSuccessTimer: number | null = null;
+    // Acceso literal por punto para que Vite/Astro reemplace las variables PUBLIC_* en build
+    const serviceId = (import.meta.env.PUBLIC_EMAIL_SERVICE_ID || '').trim();
+    const templateId = (import.meta.env.PUBLIC_EMAIL_TEMPLATE_ID || '').trim();
+    const publicKey = (import.meta.env.PUBLIC_EMAIL_PUBLIC_KEY || '').trim();
 
     const resizeTextarea = () => {
       if (!messageInput) return;
@@ -414,17 +373,109 @@ import { PROJECT_TYPES, SITE } from '../config/site';
       messageInput.classList.remove('overflow-y-auto');
     };
 
-    if (messageInput) {
-      messageInput.addEventListener('input', resizeTextarea);
-      if (messageInput.value) {
-        resizeTextarea();
-      }
-    }
-
-    const clearFieldInvalid = () => {
-      [nameInput, emailInput, messageInput].forEach((field) => {
-        field?.removeAttribute('aria-invalid');
+    const selectProjectType = (value: string) => {
+      if (projectTypeHidden) projectTypeHidden.value = value;
+      projectPills.forEach((pill) => {
+        const isActive = Boolean(value) && pill.dataset.value === value;
+        pill.setAttribute('aria-pressed', isActive ? 'true' : 'false');
       });
+    };
+
+    const saveDraft = () => {
+      try {
+        window.sessionStorage.setItem(
+          draftKey,
+          JSON.stringify({
+            name: nameInput?.value ?? '',
+            email: emailInput?.value ?? '',
+            projectType: projectTypeHidden?.value ?? '',
+            message: messageInput?.value ?? '',
+          })
+        );
+      } catch {}
+    };
+
+    const clearDraft = () => {
+      try {
+        window.sessionStorage.removeItem(draftKey);
+      } catch {}
+    };
+
+    const restoreDraft = () => {
+      try {
+        const raw = window.sessionStorage.getItem(draftKey);
+        if (!raw) return;
+        const parsed = JSON.parse(raw) as {
+          name?: string;
+          email?: string;
+          projectType?: string;
+          message?: string;
+        };
+        if (nameInput && parsed.name) nameInput.value = parsed.name;
+        if (emailInput && parsed.email) emailInput.value = parsed.email;
+        if (parsed.projectType) selectProjectType(parsed.projectType);
+        if (messageInput && parsed.message) {
+          messageInput.value = parsed.message;
+          resizeTextarea();
+        }
+      } catch {}
+    };
+
+    restoreDraft();
+
+    const setFieldError = (
+      key: 'user_name' | 'user_email' | 'message',
+      field: HTMLElement | null,
+      errorMessage: string | null
+    ) => {
+      const slot = errorSlots[key];
+      if (!field || !slot) return;
+
+      if (errorMessage) {
+        field.setAttribute('aria-invalid', 'true');
+        slot.textContent = '';
+
+        const svgNS = 'http://www.w3.org/2000/svg';
+        const icon = document.createElementNS(svgNS, 'svg');
+        icon.setAttribute('viewBox', '0 0 16 16');
+        icon.setAttribute('fill', 'none');
+        icon.setAttribute('aria-hidden', 'true');
+        icon.setAttribute('class', 'mt-0.5 h-3.5 w-3.5 shrink-0');
+
+        const circle = document.createElementNS(svgNS, 'circle');
+        circle.setAttribute('cx', '8');
+        circle.setAttribute('cy', '8');
+        circle.setAttribute('r', '6.5');
+        circle.setAttribute('stroke', 'currentColor');
+        circle.setAttribute('stroke-width', '1.5');
+        icon.appendChild(circle);
+
+        const line = document.createElementNS(svgNS, 'path');
+        line.setAttribute('d', 'M8 4.75V8.5M8 11H8.01');
+        line.setAttribute('stroke', 'currentColor');
+        line.setAttribute('stroke-width', '1.6');
+        line.setAttribute('stroke-linecap', 'round');
+        icon.appendChild(line);
+
+        const textSpan = document.createElement('span');
+        textSpan.textContent = errorMessage;
+
+        slot.appendChild(icon);
+        slot.appendChild(textSpan);
+        slot.classList.remove('hidden');
+        slot.classList.add('flex');
+      } else {
+        field.removeAttribute('aria-invalid');
+        slot.textContent = '';
+        slot.classList.add('hidden');
+        slot.classList.remove('flex');
+      }
+    };
+
+    const clearAllFieldErrors = () => {
+      setFieldError('user_name', nameInput, null);
+      setFieldError('user_email', emailInput, null);
+      setFieldError('message', messageInput, null);
     };
 
     const setStatus = (
@@ -433,10 +484,6 @@ import { PROJECT_TYPES, SITE } from '../config/site';
       withFallbackActions = false
     ) => {
       if (!statusBox) return;
-      if (resetSuccessTimer !== null) {
-        window.clearTimeout(resetSuccessTimer);
-        resetSuccessTimer = null;
-      }
 
       statusBox.textContent = '';
       statusBox.className = 'min-h-[1.5rem] text-sm leading-relaxed';
@@ -444,7 +491,14 @@ import { PROJECT_TYPES, SITE } from '../config/site';
       if (kind === 'idle') return;
 
       if (kind === 'success') {
-        statusBox.classList.add('text-lime');
+        statusBox.classList.add(
+          'rounded-xl',
+          'border',
+          'border-lime/35',
+          'bg-lime/10',
+          'p-4',
+          'text-lime'
+        );
       } else if (kind === 'error') {
         statusBox.classList.add('text-aqua');
       } else {
@@ -457,13 +511,13 @@ import { PROJECT_TYPES, SITE } from '../config/site';
 
       if (withFallbackActions) {
         const actionsEl = document.createElement('div');
-        actionsEl.className = 'mt-2.5 flex flex-wrap gap-3 text-xs font-medium';
+        actionsEl.className = 'mt-3 flex flex-wrap gap-2.5 text-xs font-medium';
 
         const waBtn = document.createElement('button');
         waBtn.type = 'button';
         waBtn.dataset.contactAction = 'whatsapp';
         waBtn.className =
-          'cursor-pointer underline underline-offset-4 text-lime hover:text-lime-hover';
+          'inline-flex min-h-[44px] cursor-pointer items-center rounded-full border border-lime/55 bg-lime/12 px-4 text-lime transition-colors hover:bg-lime hover:text-forest';
         waBtn.textContent = 'Escribir por WhatsApp ↗';
         actionsEl.appendChild(waBtn);
 
@@ -471,7 +525,7 @@ import { PROJECT_TYPES, SITE } from '../config/site';
         mailBtn.type = 'button';
         mailBtn.dataset.contactAction = 'email';
         mailBtn.className =
-          'cursor-pointer underline underline-offset-4 text-alabaster hover:text-lime';
+          'inline-flex min-h-[44px] cursor-pointer items-center rounded-full border border-alabaster/28 px-4 text-alabaster transition-colors hover:border-lime hover:text-lime';
         mailBtn.textContent = 'Enviar correo ↗';
         actionsEl.appendChild(mailBtn);
 
@@ -486,44 +540,57 @@ import { PROJECT_TYPES, SITE } from '../config/site';
       }
     };
 
-    const validate = (): { error: string; field: HTMLElement | null } | null => {
+    const validateAll = (): HTMLElement | null => {
       const nameVal = nameInput?.value.trim() ?? '';
       const emailVal = emailInput?.value.trim() ?? '';
       const messageVal = messageInput?.value.trim() ?? '';
 
+      let firstInvalid: HTMLElement | null = null;
+
       if (!nameVal) {
-        return { error: 'Ingresá tu nombre para que sepamos cómo llamarte.', field: nameInput };
-      }
-      if (nameVal.length < 2) {
-        return {
-          error: 'Tu nombre es muy corto, escribí al menos 2 caracteres.',
-          field: nameInput,
-        };
-      }
-      if (!emailVal) {
-        return { error: 'Ingresá tu email para poder responderte.', field: emailInput };
-      }
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailRegex.test(emailVal)) {
-        return {
-          error: 'Revisá el formato del email (ejemplo: nombre@dominio.com).',
-          field: emailInput,
-        };
-      }
-      if (!messageVal) {
-        return {
-          error: 'Contanos brevemente qué necesitás así te respondemos mejor.',
-          field: messageInput,
-        };
-      }
-      if (messageVal.length < 10) {
-        return {
-          error: 'El mensaje es muy breve. Sumá un poco más de detalle sobre tu proyecto.',
-          field: messageInput,
-        };
+        setFieldError('user_name', nameInput, 'Ingresá tu nombre para saber cómo llamarte.');
+        firstInvalid ??= nameInput;
+      } else if (nameVal.length < 2) {
+        setFieldError('user_name', nameInput, 'Escribí al menos 2 caracteres.');
+        firstInvalid ??= nameInput;
+      } else {
+        setFieldError('user_name', nameInput, null);
       }
 
-      return null;
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailVal) {
+        setFieldError('user_email', emailInput, 'Ingresá tu email para poder responderte.');
+        firstInvalid ??= emailInput;
+      } else if (!emailRegex.test(emailVal)) {
+        setFieldError(
+          'user_email',
+          emailInput,
+          'Revisá el formato del email (ejemplo: nombre@dominio.com).'
+        );
+        firstInvalid ??= emailInput;
+      } else {
+        setFieldError('user_email', emailInput, null);
+      }
+
+      if (!messageVal) {
+        setFieldError(
+          'message',
+          messageInput,
+          'Contanos brevemente qué necesitás así te respondemos mejor.'
+        );
+        firstInvalid ??= messageInput;
+      } else if (messageVal.length < 10) {
+        setFieldError(
+          'message',
+          messageInput,
+          'Sumá un poco más de detalle (al menos 10 caracteres).'
+        );
+        firstInvalid ??= messageInput;
+      } else {
+        setFieldError('message', messageInput, null);
+      }
+
+      return firstInvalid;
     };
 
     const checkRateLimit = (): string | null => {
@@ -546,55 +613,52 @@ import { PROJECT_TYPES, SITE } from '../config/site';
     const recordSentTimestamp = () => {
       try {
         window.localStorage.setItem(storageKey, Date.now().toString());
-      } catch {
-        // Ignorar si el navegador bloquea storage
-      }
+      } catch {}
     };
 
-    // Permitir desmarcar una pill si el usuario vuelve a hacer click sobre ella
-    const projectRadios = Array.from(
-      form.querySelectorAll<HTMLInputElement>('input[name="project_type"]')
-    );
-    projectRadios.forEach((radio) => {
-      radio.addEventListener('click', () => {
-        if (radio.dataset.wasChecked === 'true') {
-          radio.checked = false;
-          radio.dataset.wasChecked = 'false';
-        } else {
-          projectRadios.forEach((other) => {
-            other.dataset.wasChecked = 'false';
-          });
-          radio.dataset.wasChecked = 'true';
-        }
+    projectPills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        const val = pill.dataset.value ?? '';
+        const nextVal = projectTypeHidden?.value === val ? '' : val;
+        selectProjectType(nextVal);
+        saveDraft();
       });
     });
 
-    [nameInput, emailInput, messageInput].forEach((field) => {
-      field?.addEventListener('input', () => {
-        field.removeAttribute('aria-invalid');
-      });
+    nameInput?.addEventListener('input', () => {
+      setFieldError('user_name', nameInput, null);
+      saveDraft();
+    });
+
+    emailInput?.addEventListener('input', () => {
+      setFieldError('user_email', emailInput, null);
+      saveDraft();
+    });
+
+    messageInput?.addEventListener('input', () => {
+      setFieldError('message', messageInput, null);
+      resizeTextarea();
+      saveDraft();
     });
 
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
-      clearFieldInvalid();
 
       // Honeypot anti-spam: respuesta silenciosa exitosa sin llamar a EmailJS ni grabar cooldown
       if (honeypotInput && honeypotInput.value.trim() !== '') {
+        clearAllFieldErrors();
         setStatus('success', '¡Gracias! Recibimos tu consulta.');
         form.reset();
+        selectProjectType('');
         resetTextareaHeight();
-        projectRadios.forEach((r) => (r.dataset.wasChecked = 'false'));
+        clearDraft();
         return;
       }
 
-      const validation = validate();
-      if (validation) {
-        setStatus('error', validation.error);
-        if (validation.field) {
-          validation.field.setAttribute('aria-invalid', 'true');
-          validation.field.focus();
-        }
+      const firstInvalid = validateAll();
+      if (firstInvalid) {
+        setStatus('error', 'Revisá los campos marcados arriba antes de enviar.');
+        firstInvalid.focus();
         return;
       }
 
@@ -613,12 +677,12 @@ import { PROJECT_TYPES, SITE } from '../config/site';
         return;
       }
 
-      const selectedProjectType =
-        form.querySelector<HTMLInputElement>('input[name="project_type"]:checked')?.value ?? '';
+      const selectedProjectType = projectTypeHidden?.value.trim() ?? '';
       const rawMessage = messageInput?.value.trim() ?? '';
-      const composedMessage = selectedProjectType
-        ? `[Tipo de proyecto: ${selectedProjectType}]\n\n${rawMessage}`
-        : rawMessage;
+      const timestamp = new Date().toLocaleString('es-AR', {
+        dateStyle: 'short',
+        timeStyle: 'short',
+      });
 
       setLoading(true);
       setStatus('info', 'Enviando tu consulta...');
@@ -630,23 +694,23 @@ import { PROJECT_TYPES, SITE } from '../config/site';
           {
             user_name: nameInput?.value.trim() ?? '',
             user_email: emailInput?.value.trim() ?? '',
-            project_type: selectedProjectType || 'Sin especificar',
-            message: composedMessage,
+            project_type: selectedProjectType || 'No especificado',
+            message: rawMessage,
+            timestamp,
           },
           { publicKey }
         );
 
         recordSentTimestamp();
+        clearAllFieldErrors();
         form.reset();
+        selectProjectType('');
         resetTextareaHeight();
-        projectRadios.forEach((r) => (r.dataset.wasChecked = 'false'));
+        clearDraft();
         setStatus(
           'success',
-          '¡Listo! Recibimos tu consulta. Te respondemos a la brevedad por correo.'
+          '¡Listo! Recibimos tu consulta. Te respondemos a la brevedad — si es urgente, también podés escribirnos directo por WhatsApp.'
         );
-        resetSuccessTimer = window.setTimeout(() => {
-          setStatus('idle', '');
-        }, 7000);
       } catch {
         setStatus(
           'error',

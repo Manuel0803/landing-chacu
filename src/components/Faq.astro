@@ -5,11 +5,10 @@ import { FAQ_ITEMS } from '../config/site';
 <section
   id="faq"
   data-scroll-offset="0"
-  class="relative border-t border-forest/14 bg-alabaster pt-24 pb-24 text-forest sm:pt-28 sm:pb-28 lg:pt-32 lg:pb-36"
+  class="relative border-t border-forest/14 bg-alabaster pt-28 pb-24 text-forest sm:pt-32 sm:pb-28 lg:pt-36 lg:pb-36"
 >
   <div class="mx-auto w-full max-w-6xl px-5 sm:px-8">
     <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-      <!-- Encabezado editorial -->
       <div class="lg:col-span-4">
         <p class="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-forest-muted sm:text-xs">
           05 <span class="font-bold text-forest" aria-hidden="true">/</span> FAQ
@@ -17,33 +16,42 @@ import { FAQ_ITEMS } from '../config/site';
         <h2 class="mt-4 font-display text-[clamp(2rem,4.4vw,3rem)] font-semibold leading-[1.06] tracking-[-0.02em] text-forest">
           Dudas comunes antes de arrancar.
         </h2>
+        <p class="mt-5 text-sm leading-relaxed text-forest-muted">
+          ¿Tenés otra consulta puntual sobre tu proyecto?{' '}
+          <a
+            href="#contacto"
+            class="inline-flex min-h-[44px] items-center font-semibold text-forest underline decoration-forest/35 underline-offset-4 transition-colors hover:decoration-forest"
+          >
+            Escribinos directo →
+          </a>
+        </p>
       </div>
 
-      <!-- Acordeón editorial -->
       <div data-faq-list class="border-t border-forest/14 lg:col-span-8">
         {
-          FAQ_ITEMS.map((item) => {
+          FAQ_ITEMS.map((item, index) => {
+            const isDefaultOpen = index === 0;
             const triggerId = `faq-trigger-${item.number}`;
             const panelId = `faq-panel-${item.number}`;
 
             return (
               <div
                 data-faq-item
-                data-open="false"
+                data-open={isDefaultOpen ? 'true' : 'false'}
                 class="border-b border-forest/14"
               >
                 <button
                   id={triggerId}
                   type="button"
                   data-faq-trigger
-                  aria-expanded="false"
+                  aria-expanded={isDefaultOpen ? 'true' : 'false'}
                   aria-controls={panelId}
                   class="group flex min-h-[68px] w-full cursor-pointer items-center justify-between gap-4 py-5 text-left sm:min-h-[76px] sm:gap-6 sm:py-6"
                 >
                   <div class="flex min-w-0 items-baseline gap-3.5 sm:gap-6">
                     <span
                       data-faq-number
-                      class="shrink-0 font-mono text-xs font-medium tracking-[0.12em] text-forest-muted/80 tabular-nums transition-colors duration-250 sm:text-[13px]"
+                      class="shrink-0 font-mono text-xs font-medium tracking-[0.12em] text-forest-muted/85 tabular-nums transition-colors duration-250 sm:text-[13px]"
                     >
                       {item.number}
                     </span>
@@ -62,7 +70,8 @@ import { FAQ_ITEMS } from '../config/site';
                       xmlns="http://www.w3.org/2000/svg"
                       viewBox="0 0 18 18"
                       fill="none"
-                      class="h-4 w-4 will-change-transform"
+                      class="h-4 w-4"
+                      style={isDefaultOpen ? 'transform: rotate(45deg);' : undefined}
                     >
                       <path
                         d="M9 3.5V14.5M3.5 9H14.5"
@@ -79,8 +88,7 @@ import { FAQ_ITEMS } from '../config/site';
                   data-faq-panel
                   role="region"
                   aria-labelledby={triggerId}
-                  aria-hidden="true"
-                  style="height: 0; overflow: hidden; opacity: 0;"
+                  aria-hidden={isDefaultOpen ? 'false' : 'true'}
                 >
                   <div class="pb-6 pl-8 sm:pb-7 sm:pl-12">
                     <p class="max-w-[60ch] text-[15px] leading-relaxed text-forest-muted sm:text-base">
@@ -120,15 +128,17 @@ import { FAQ_ITEMS } from '../config/site';
 
     gsap.killTweensOf([panel, icon]);
 
-    const duration = instant || reducedMotion ? 0 : open ? 0.38 : 0.3;
+    const duration = instant || reducedMotion ? 0 : open ? 0.36 : 0.28;
 
     if (open) {
+      panel.style.overflow = 'hidden';
       gsap.to(panel, {
         height: 'auto',
         opacity: 1,
         duration,
         ease: 'power3.out',
         onComplete: () => {
+          panel.style.overflow = 'visible';
           ScrollTrigger.refresh();
         },
       });
@@ -138,6 +148,7 @@ import { FAQ_ITEMS } from '../config/site';
         ease: 'power3.out',
       });
     } else {
+      panel.style.overflow = 'hidden';
       gsap.to(panel, {
         height: 0,
         opacity: 0,
@@ -156,18 +167,14 @@ import { FAQ_ITEMS } from '../config/site';
   }
 
   items.forEach((item) => {
+    const initiallyOpen = item.dataset.open === 'true';
+    setFaqState(item, initiallyOpen, true);
+
     const trigger = item.querySelector<HTMLButtonElement>('[data-faq-trigger]');
     if (!trigger) return;
 
     trigger.addEventListener('click', () => {
       const isCurrentlyOpen = item.dataset.open === 'true';
-
-      items.forEach((sibling) => {
-        if (sibling !== item && sibling.dataset.open === 'true') {
-          setFaqState(sibling, false);
-        }
-      });
-
       setFaqState(item, !isCurrentlyOpen);
     });
   });

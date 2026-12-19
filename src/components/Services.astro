@@ -9,7 +9,6 @@ import { SERVICES } from '../config/site';
   class="relative bg-forest pt-28 pb-24 text-alabaster sm:pt-32 sm:pb-28 lg:pt-36 lg:pb-32"
 >
   <div class="mx-auto w-full max-w-6xl px-5 sm:px-8">
-    <!-- Encabezado editorial -->
     <div class="max-w-3xl">
       <p class="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-alabaster/78 sm:text-xs">
         01 <span class="text-lime" aria-hidden="true">/</span> SERVICIOS
@@ -19,31 +18,31 @@ import { SERVICES } from '../config/site';
       </h2>
     </div>
 
-    <!-- Lista editorial interactiva a ancho completo -->
     <div data-services-list class="mt-12 border-t border-alabaster/14 sm:mt-16">
       {
-        SERVICES.map((service) => {
+        SERVICES.map((service, index) => {
+          const isDefaultOpen = index === 0;
           const triggerId = `service-trigger-${service.number}`;
           const panelId = `service-panel-${service.number}`;
 
           return (
             <div
               data-service-item
-              data-open="false"
+              data-open={isDefaultOpen ? 'true' : 'false'}
               class="border-b border-alabaster/14"
             >
               <button
                 id={triggerId}
                 type="button"
                 data-service-trigger
-                aria-expanded="false"
+                aria-expanded={isDefaultOpen ? 'true' : 'false'}
                 aria-controls={panelId}
                 class="group flex min-h-[76px] w-full cursor-pointer items-center justify-between gap-4 py-6 text-left sm:min-h-[96px] sm:gap-6 sm:py-8"
               >
                 <div class="flex min-w-0 items-baseline gap-4 sm:gap-8">
                   <span
                     data-service-number
-                    class="shrink-0 font-mono text-xs font-medium tracking-[0.12em] text-alabaster/52 tabular-nums transition-colors duration-250 sm:text-sm"
+                    class="shrink-0 font-mono text-xs font-medium tracking-[0.12em] text-alabaster/65 tabular-nums transition-colors duration-250 sm:text-sm"
                   >
                     {service.number}
                   </span>
@@ -65,7 +64,8 @@ import { SERVICES } from '../config/site';
                     xmlns="http://www.w3.org/2000/svg"
                     viewBox="0 0 18 18"
                     fill="none"
-                    class="h-4 w-4 will-change-transform"
+                    class="h-4 w-4"
+                    style={isDefaultOpen ? 'transform: rotate(45deg);' : undefined}
                   >
                     <path
                       d="M9 3.5V14.5M3.5 9H14.5"
@@ -82,17 +82,16 @@ import { SERVICES } from '../config/site';
                 data-service-panel
                 role="region"
                 aria-labelledby={triggerId}
-                aria-hidden="true"
-                style="height: 0; overflow: hidden; opacity: 0;"
+                aria-hidden={isDefaultOpen ? 'false' : 'true'}
               >
                 <div class="pb-7 pl-9 sm:pb-9 sm:pl-[4.25rem]">
-                  <p class="max-w-[62ch] text-[15px] leading-relaxed text-alabaster/78 sm:text-base">
+                  <p class="max-w-[62ch] text-[15px] leading-relaxed text-alabaster/82 sm:text-base">
                     {service.description}
                   </p>
                   <ul class="mt-4 flex flex-wrap gap-2" aria-label={`Entregables de ${service.title}`}>
                     {
                       service.deliverables.map((item) => (
-                        <li class="rounded-full border border-alabaster/14 bg-alabaster/[0.04] px-3 py-1 font-mono text-[11px] font-medium tracking-[0.04em] text-aqua">
+                        <li class="rounded-full border border-alabaster/16 bg-alabaster/[0.04] px-3 py-1 font-mono text-[11px] font-medium tracking-[0.04em] text-aqua">
                           {item}
                         </li>
                       ))
@@ -131,15 +130,17 @@ import { SERVICES } from '../config/site';
 
     gsap.killTweensOf([panel, icon]);
 
-    const duration = instant || reducedMotion ? 0 : open ? 0.42 : 0.32;
+    const duration = instant || reducedMotion ? 0 : open ? 0.38 : 0.3;
 
     if (open) {
+      panel.style.overflow = 'hidden';
       gsap.to(panel, {
         height: 'auto',
         opacity: 1,
         duration,
         ease: 'power3.out',
         onComplete: () => {
+          panel.style.overflow = 'visible';
           ScrollTrigger.refresh();
         },
       });
@@ -149,6 +150,7 @@ import { SERVICES } from '../config/site';
         ease: 'power3.out',
       });
     } else {
+      panel.style.overflow = 'hidden';
       gsap.to(panel, {
         height: 0,
         opacity: 0,
@@ -167,28 +169,24 @@ import { SERVICES } from '../config/site';
   }
 
   items.forEach((item) => {
+    const initiallyOpen = item.dataset.open === 'true';
+    setItemState(item, initiallyOpen, true);
+
     const trigger = item.querySelector<HTMLButtonElement>('[data-service-trigger]');
     if (!trigger) return;
 
     trigger.addEventListener('click', () => {
       const isCurrentlyOpen = item.dataset.open === 'true';
-
-      items.forEach((sibling) => {
-        if (sibling !== item && sibling.dataset.open === 'true') {
-          setItemState(sibling, false);
-        }
-      });
-
       setItemState(item, !isCurrentlyOpen);
     });
   });
 
   if (listEl && items.length > 0 && !reducedMotion) {
     gsap.from(items, {
-      y: 28,
+      y: 26,
       opacity: 0,
-      duration: 0.72,
-      stagger: 0.1,
+      duration: 0.7,
+      stagger: 0.09,
       ease: 'power3.out',
       clearProps: 'transform,opacity',
       scrollTrigger: {

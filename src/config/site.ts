@@ -14,6 +14,7 @@ export interface ServicePillar {
   number: string;
   title: string;
   description: string;
+  deliverables: string[];
 }
 
 export interface ProjectItem {
@@ -110,25 +111,29 @@ export const SERVICES: ServicePillar[] = [
     number: '01',
     title: 'Sistemas web & SaaS',
     description:
-      'Plataformas de gestión, paneles operativos y productos SaaS pensados para reemplazar planillas y procesos manuales.',
+      'Diseñamos y programamos plataformas de gestión operativa —turnos, socios, stock y paneles multiusuario— pensadas para reemplazar planillas y escalar tu negocio.',
+    deliverables: ['Paneles operativos', 'Roles y permisos', 'Base de datos a medida'],
   },
   {
     number: '02',
     title: 'Sitios web & E-commerce',
     description:
-      'Sitios rápidos, claros y optimizados para posicionar tu negocio y convertir visitas en consultas reales.',
+      'Landings de conversión rápida, portales a medida y tiendas online pensadas primero para vender y recibir consultas desde el celular.',
+    deliverables: ['Landing de conversión', 'Tienda online', 'SEO técnico y velocidad'],
   },
   {
     number: '03',
     title: 'Automatización e integraciones',
     description:
-      'Conectamos cobros, mensajería, planillas, APIs y flujos internos para ahorrar horas operativas todas las semanas.',
+      'Conectamos formularios, pagos, planillas, APIs y notificaciones para eliminar tareas repetitivas y ahorrar horas operativas cada semana.',
+    deliverables: ['Integración de pagos y APIs', 'Sincronización de planillas', 'Flujos automáticos'],
   },
   {
     number: '04',
     title: 'Diseño UI/UX de producto',
     description:
-      'Arquitectura de información, prototipos en Figma e interfaces listas para operar desde celular o escritorio.',
+      'Armamos la arquitectura de interfaces claras, prototipos navegables en Figma y rediseños de sistemas existentes para que tu equipo trabaje sin fricción.',
+    deliverables: ['Prototipo en Figma', 'Sistema de diseño', 'Rediseño de sistemas'],
   },
 ];
 
@@ -138,11 +143,11 @@ export const PROJECTS: ProjectItem[] = [
     title: 'ChacuGym',
     category: 'Producto SaaS Propio',
     badge: 'PRODUCTO PROPIO / EN PRODUCCIÓN',
-    summary: 'Gestión integral de gimnasios: socios, cuotas, vencimientos y cobros.',
+    summary: 'Gestión integral de gimnasios: socios, cuotas, vencimientos y cobros sin planillas.',
     description:
-      'Plataforma SaaS propia en producción diseñada para que gimnasios y centros de entrenamiento controlen socios, planes, vencimientos y cobros diarios sin planillas.',
+      'Plataforma SaaS propia en producción para que gimnasios y centros de entrenamiento organicen socios, planes, vencimientos y cobros diarios desde un solo panel, sin planillas ni desorden.',
     url: 'https://www.chacugym.com/',
-    tags: ['SaaS', 'Gestión de socios', 'Cobros & cuotas'],
+    tags: ['NestJS', 'Next.js', 'PostgreSQL'],
     featured: true,
   },
   {
@@ -159,11 +164,11 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'casamiento-pyd',
-    title: 'Invitación & Gestión de Invitados',
+    title: 'Invitación & Gestión de Invitados — Pao & Dani',
     category: 'Landing Interactiva',
     summary: 'Invitación digital y confirmación conectada en tiempo real.',
     description:
-      'Landing page orientada a la gestión de invitados y confirmaciones de asistencia en tiempo real, sirviendo además como invitación digital del evento.',
+      'Invitación digital interactiva con confirmación de asistencia conectada en tiempo real para organizar invitados sin planillas manuales.',
     url: 'https://paoydani.netlify.app/',
     tags: ['React', 'Google Sheets API'],
     image: casamientoImg,
@@ -188,25 +193,25 @@ export const PROCESS_STEPS: ProcessStep[] = [
     number: '01',
     title: 'Reunión',
     description:
-      'Arrancamos con una charla directa para entender a fondo tu operación, objetivos y el problema real que querés resolver.',
+      'Nos contás cómo operás hoy y detectamos exactamente qué resolver.',
   },
   {
     number: '02',
     title: 'Propuesta',
     description:
-      'Armamos una propuesta clara con alcance, cronograma, presupuesto y arquitectura técnica antes de escribir la primera línea.',
+      'Definimos alcance cerrado, tiempos reales y presupuesto sin letra chica.',
   },
   {
     number: '03',
     title: 'Desarrollo',
     description:
-      'Diseñamos y programamos en ciclos cortos, mostrándote avances funcionales reales semana a semana sin intermediarios.',
+      'Construimos en entregas iterativas donde vas viendo el sistema funcionar semana a semana.',
   },
   {
     number: '04',
     title: 'Entrega',
     description:
-      'Desplegamos en producción, te acompañamos en la puesta en marcha y seguimos cerca para soporte y evolución.',
+      'Lo dejamos corriendo en producción, te capacitamos y acompañamos con soporte continuo.',
   },
 ];
 

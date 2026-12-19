@@ -171,6 +171,56 @@ html[data-intro-state="active"] [data-hero-fade] {
   }
 }
 
+/* Hover y estados activos — Sección 01 / Servicios */
+@media (hover: hover) {
+  [data-service-trigger]:hover [data-service-number] {
+    color: var(--color-lime);
+  }
+
+  [data-service-trigger]:hover [data-service-title] {
+    transform: translateX(7px);
+  }
+
+  [data-service-trigger]:hover [data-service-icon-wrap] {
+    border-color: var(--color-lime);
+    color: var(--color-lime);
+  }
+}
+
+[data-service-item][data-open="true"] [data-service-number] {
+  color: var(--color-lime);
+}
+
+[data-service-item][data-open="true"] [data-service-icon-wrap] {
+  border-color: var(--color-lime);
+  background-color: rgba(218, 252, 146, 0.1);
+  color: var(--color-lime);
+}
+
+/* Estados de activación — Sección 03 / Proceso */
+[data-process-step] [data-process-number] {
+  transition: color 0.35s var(--ease-expo-out);
+}
+
+[data-process-step] [data-process-content] {
+  opacity: 0.42;
+  transition: opacity 0.4s var(--ease-expo-out);
+}
+
+[data-process-step][data-active="true"] [data-process-content] {
+  opacity: 1;
+}
+
+[data-process-step][data-active="true"] [data-process-number] {
+  color: var(--color-lime);
+}
+
+[data-process-step][data-active="true"] [data-process-dot] {
+  border-color: var(--color-lime);
+  background-color: var(--color-lime);
+  box-shadow: 0 0 0 5px rgba(218, 252, 146, 0.16);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-marquee-track {
     animation: none !important;
@@ -178,7 +228,11 @@ html[data-intro-state="active"] [data-hero-fade] {
   }
 
   [data-hero-line],
-  [data-hero-fade] {
+  [data-hero-fade],
+  [data-service-item],
+  [data-project-card],
+  [data-process-step],
+  [data-process-step] [data-process-content] {
     transform: none !important;
     opacity: 1 !important;
   }

@@ -38,7 +38,25 @@ export function resumeSmoothScroll(): void {
   }
 }
 
-export function scrollToTarget(selectorOrEl: string | HTMLElement, offset = -96): void {
+function resolveScrollOffset(target: HTMLElement, explicitOffset?: number): number {
+  if (explicitOffset !== undefined) return explicitOffset;
+  if (target.id === 'inicio') return 0;
+
+  const dataOffset = target.dataset.scrollOffset;
+  if (dataOffset !== undefined) {
+    const parsed = Number(dataOffset);
+    if (Number.isFinite(parsed)) return parsed;
+  }
+
+  const navPill = document.querySelector<HTMLElement>('header nav');
+  if (navPill) {
+    return -(Math.round(navPill.getBoundingClientRect().bottom) + 16);
+  }
+
+  return -96;
+}
+
+export function scrollToTarget(selectorOrEl: string | HTMLElement, offset?: number): void {
   const target =
     typeof selectorOrEl === 'string'
       ? document.querySelector<HTMLElement>(selectorOrEl)
@@ -46,12 +64,18 @@ export function scrollToTarget(selectorOrEl: string | HTMLElement, offset = -96)
 
   if (!target) return;
 
+  const resolvedOffset = resolveScrollOffset(target, offset);
+
   if (lenisInstance) {
-    lenisInstance.scrollTo(target, { offset });
+    lenisInstance.scrollTo(target, {
+      offset: resolvedOffset,
+      duration: 1.15,
+      force: true,
+    });
     return;
   }
 
-  const top = target.getBoundingClientRect().top + window.scrollY + offset;
+  const top = target.getBoundingClientRect().top + window.scrollY + resolvedOffset;
   window.scrollTo({
     top: Math.max(0, top),
     behavior: prefersReducedMotion() ? 'auto' : 'smooth',
@@ -70,7 +94,10 @@ function bindAnchorLinks(): void {
     if (!target) return;
 
     event.preventDefault();
-    scrollToTarget(target, -96);
+
+    window.requestAnimationFrame(() => {
+      scrollToTarget(target);
+    });
 
     if (window.history.replaceState) {
       window.history.replaceState(null, '', hash);
@@ -83,6 +110,12 @@ export function initSmoothScroll(): Lenis | null {
   initialized = true;
 
   bindAnchorLinks();
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      ScrollTrigger.refresh();
+    });
+  }
 
   // Respetar preferencia de movimiento reducido y dejar scroll táctil nativo intacto en móvil
   if (prefersReducedMotion() || isTouchDevice()) {

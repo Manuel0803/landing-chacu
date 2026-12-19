@@ -1,0 +1,185 @@
+@import "tailwindcss";
+
+@theme {
+  /* Paleta editorial Chacú.io */
+  --color-alabaster: #F2F7F9;
+  --color-alabaster-subtle: #E5EFF2;
+  --color-forest: #02261E;
+  --color-forest-elevated: #0A382E;
+  --color-forest-muted: #2F4F47;
+  --color-lime: #DAFC92;
+  --color-lime-hover: #CEF77A;
+  --color-aqua: #89C9C9;
+
+  /* Tipografías */
+  --font-display: "Clash Display", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Ritmo y radios */
+  --radius-pill: 9999px;
+  --ease-expo-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-editorial: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+:root {
+  color-scheme: light;
+  --border-light: rgba(2, 38, 30, 0.14);
+  --border-strong: rgba(2, 38, 30, 0.26);
+  --border-dark: rgba(242, 247, 249, 0.14);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-alabaster);
+    color: var(--color-forest);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--color-alabaster);
+    color: var(--color-forest);
+    min-height: 100svh;
+    overflow-x: clip;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: var(--color-lime);
+    color: var(--color-forest);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-forest);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  [data-surface="dark"] :focus-visible,
+  [data-surface="dark"]:focus-visible {
+    outline-color: var(--color-lime);
+  }
+
+  /* Scrollbar alineado a la paleta */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-alabaster);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(2, 38, 30, 0.24);
+    border-radius: 9999px;
+    border: 2px solid var(--color-alabaster);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(2, 38, 30, 0.42);
+  }
+}
+
+/* Lenis smooth scroll helpers */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+html.is-scroll-locked,
+html.is-scroll-locked body {
+  overflow: hidden;
+  touch-action: none;
+}
+
+/* Anti-FOUC del preloader: visible antes del primer pintado solo cuando introState="active" */
+#chacu-preloader {
+  display: none;
+}
+
+html[data-intro-state="active"] #chacu-preloader,
+html[data-intro-state="revealing"] #chacu-preloader {
+  display: block;
+}
+
+/* Mantiene las líneas del Hero listas debajo de la máscara mientras corre la intro */
+html[data-intro-state="active"] [data-hero-line] {
+  transform: translateY(105%);
+}
+
+html[data-intro-state="active"] [data-hero-fade] {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+/* Ocultar scrollbar nativo en la tira táctil móvil */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Marquee GPU fluido solo en desktop (>= 768px) */
+@keyframes chacu-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (min-width: 768px) {
+  .hero-marquee-track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+    animation: chacu-marquee 38s linear infinite;
+  }
+
+  .hero-marquee-viewport:hover .hero-marquee-track,
+  .hero-marquee-viewport:focus-within .hero-marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-marquee-track {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  [data-hero-line],
+  [data-hero-fade] {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}

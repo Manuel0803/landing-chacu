@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Preloader from '../components/Preloader.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+---
+
+<BaseLayout>
+  <Preloader />
+  <Navbar />
+  <main id="contenido-principal">
+    <Hero />
+  </main>
+</BaseLayout>

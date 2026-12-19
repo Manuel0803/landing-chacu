@@ -385,7 +385,7 @@ import { PROCESS_STEPS } from '../config/site';
     let tween = createDrawTween(desktopLine, {
       trigger: desktopEl,
       start: 'top 66%',
-      end: 'bottom 68%',
+      end: 'bottom 75%',
       scrub: 0.45,
       onUpdate: (self) => {
         updateActiveSteps(desktopSteps, thresholds, self.progress);
@@ -434,7 +434,7 @@ import { PROCESS_STEPS } from '../config/site';
     let tween = createDrawTween(mobileLine, {
       trigger: mobileEl,
       start: 'top 72%',
-      end: 'bottom 70%',
+      end: 'bottom 75%',
       scrub: 0.35,
       onUpdate: (self) => {
         updateActiveSteps(mobileSteps, thresholds, self.progress);

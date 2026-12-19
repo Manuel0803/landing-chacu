@@ -59,8 +59,9 @@ Trato directo de principio a fin con los dos co-founders desarrolladores (**Juan
   - **ChacuGym** (`https://www.chacugym.com/`) — Plataforma SaaS propia en producción para gestión de gimnasios (socios, cuotas, vencimientos y cobros). *(Captura visual real pendiente de incorporar; usar bloque editorial dedicado hasta recibirla.)*
 - **Proyectos de portfolio confirmados (conservar):**
   1. **Clínica Modelo Veterinaria** (`https://clinicamodeloveterinaria.site/`, `src/assets/media/clinica-modelo.webp`) — Landing page y sistema de gestión veterinaria (pacientes, historias clínicas, stock; React, Spring Boot, PostgreSQL, Nginx).
-  2. **Web invitación Casamiento** (`https://paoydani.netlify.app/`, `src/assets/media/casamiento-pyd.webp`) — Landing page de invitación y gestión de invitados (React, API Google Sheets).
-  3. **Portal de noticias (Pulso Digital)** (`https://pulsodigital.pythonanywhere.com/`, `src/assets/media/informatorio.webp`) — Portal web de noticias orientado a robótica (Django, Python).
+  2. **Vivir Plenamente** (`https://www.vivirplenamente.com.ar/`, `src/assets/media/vivirplenamente.webp`) — Rediseño completo de plataforma digital y portal periodístico orientado a personas mayores, familias y profesionales, con foco en accesibilidad, velocidad y navegación clara (Astro, React, Accesibilidad).
+  3. **Web invitación Casamiento** (`https://paoydani.netlify.app/`, `src/assets/media/casamiento-pyd.webp`) — Landing page de invitación y gestión de invitados (React, API Google Sheets).
+  4. **Portal de noticias (Pulso Digital)** (`https://pulsodigital.pythonanywhere.com/`, `src/assets/media/informatorio.webp`) — Portal web de noticias orientado a robótica (Django, Python).
 - **Perfiles y fotos del equipo confirmados (conservar):**
   - **Juan Pablo Bolanio** — Co-Founder & Developer (`src/assets/media/juampi-presentacion.webp`, LinkedIn `https://www.linkedin.com/in/bolaniojuanpablo`, GitHub `https://www.github.com/juampibolanio`).
   - **Manuel Visñuk** — Co-Founder & Developer (`src/assets/media/manu-presentacion.webp`, LinkedIn `https://www.linkedin.com/in/manuelvisnuk`, GitHub `https://www.github.com/Manuel0803`).

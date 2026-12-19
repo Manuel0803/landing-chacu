@@ -1,5 +1,6 @@
 import type { ImageMetadata } from 'astro';
 import clinicaModeloImg from '../assets/media/clinica-modelo.webp';
+import vivirPlenamenteImg from '../assets/media/vivirplenamente.webp';
 import casamientoImg from '../assets/media/casamiento-pyd.webp';
 import informatorioImg from '../assets/media/informatorio.webp';
 import juampiPhoto from '../assets/media/juampi-presentacion.webp';
@@ -47,6 +48,12 @@ export interface TeamMember {
     linkedin: string;
     github: string;
   };
+}
+
+export interface FaqItem {
+  number: string;
+  question: string;
+  answer: string;
 }
 
 export const SITE = {
@@ -98,6 +105,61 @@ export const NAV_ITEMS: NavItem[] = [
   { label: 'Proyectos', href: '#proyectos' },
   { label: 'Proceso', href: '#proceso' },
   { label: 'Nosotros', href: '#nosotros' },
+];
+
+export const FOOTER_NAV_ITEMS: NavItem[] = [
+  { label: 'Servicios', href: '#servicios' },
+  { label: 'Proyectos', href: '#proyectos' },
+  { label: 'Proceso', href: '#proceso' },
+  { label: 'Nosotros', href: '#nosotros' },
+  { label: 'FAQ', href: '#faq' },
+  { label: 'Contacto', href: '#contacto' },
+];
+
+export const ABOUT_FACTS = [
+  'RESISTENCIA, CHACO · AR',
+  'TRATO DIRECTO CON FOUNDERS',
+  'SISTEMAS A MEDIDA & SAAS',
+] as const;
+
+export const PROJECT_TYPES = [
+  'Sistema a medida',
+  'Web / E-commerce',
+  'Automatización',
+  'Otro',
+] as const;
+
+export const FAQ_ITEMS: FaqItem[] = [
+  {
+    number: '01',
+    question: '¿Cómo arrancamos un proyecto?',
+    answer:
+      'Reunión corta sin compromiso para entender cómo operás hoy y qué problema querés resolver; te presentamos una propuesta clara con alcance y etapas, y recién cuando estás de acuerdo avanzamos.',
+  },
+  {
+    number: '02',
+    question: '¿Trabajan solo con empresas de Chaco o también a distancia?',
+    answer:
+      'Estamos en Resistencia, Chaco, pero trabajamos con clientes de todo el país de forma 100% remota, con reuniones breves, avances visibles y seguimiento continuo.',
+  },
+  {
+    number: '03',
+    question: '¿Hacen sistemas a medida desde cero o usan plantillas?',
+    answer:
+      'Desarrollamos a medida según tu operación real: desde landings rápidas pensadas para convertir hasta sistemas web con usuarios, roles, gestión de socios, stock, turnos o integraciones.',
+  },
+  {
+    number: '04',
+    question: '¿Qué pasa después de entregar el sistema?',
+    answer:
+      'Lo dejamos desplegado en producción, te capacitamos junto a tu equipo para usarlo y seguimos disponibles para soporte, mantenimiento y nuevas funcionalidades.',
+  },
+  {
+    number: '05',
+    question: '¿Ya tengo que tener todo definido antes de escribirles?',
+    answer:
+      'No hace falta; con contarnos el problema que querés resolver hoy alcanza para ordenar el alcance y definir prioridades juntos en la primera charla.',
+  },
 ];
 
 export const HERO_ROTATING_PHRASES = [
@@ -161,6 +223,18 @@ export const PROJECTS: ProjectItem[] = [
     tags: ['React', 'Spring Boot', 'PostgreSQL', 'Nginx'],
     image: clinicaModeloImg,
     imageAlt: 'Interfaz web de Clínica Modelo Veterinaria desarrollada por Chacú.io',
+  },
+  {
+    id: 'vivir-plenamente',
+    title: 'Vivir Plenamente',
+    category: 'Portal Web & Rediseño',
+    summary: 'Rediseño de plataforma digital y portal periodístico con foco en accesibilidad y velocidad.',
+    description:
+      'Rediseño completo de la plataforma digital y portal periodístico orientado a personas mayores, familias y profesionales, con foco en accesibilidad, velocidad y navegación clara.',
+    url: 'https://www.vivirplenamente.com.ar/',
+    tags: ['Astro', 'React', 'Accesibilidad'],
+    image: vivirPlenamenteImg,
+    imageAlt: 'Interfaz web rediseñada de Vivir Plenamente desarrollada por Chacú.io',
   },
   {
     id: 'casamiento-pyd',

@@ -1,0 +1,190 @@
+---
+import { FAQ_ITEMS } from '../config/site';
+---
+
+<section
+  id="faq"
+  data-scroll-offset="0"
+  class="relative border-t border-forest/14 bg-alabaster pt-24 pb-24 text-forest sm:pt-28 sm:pb-28 lg:pt-32 lg:pb-36"
+>
+  <div class="mx-auto w-full max-w-6xl px-5 sm:px-8">
+    <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+      <!-- Encabezado editorial -->
+      <div class="lg:col-span-4">
+        <p class="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-forest-muted sm:text-xs">
+          05 <span class="font-bold text-forest" aria-hidden="true">/</span> FAQ
+        </p>
+        <h2 class="mt-4 font-display text-[clamp(2rem,4.4vw,3rem)] font-semibold leading-[1.06] tracking-[-0.02em] text-forest">
+          Dudas comunes antes de arrancar.
+        </h2>
+      </div>
+
+      <!-- Acordeón editorial -->
+      <div data-faq-list class="border-t border-forest/14 lg:col-span-8">
+        {
+          FAQ_ITEMS.map((item) => {
+            const triggerId = `faq-trigger-${item.number}`;
+            const panelId = `faq-panel-${item.number}`;
+
+            return (
+              <div
+                data-faq-item
+                data-open="false"
+                class="border-b border-forest/14"
+              >
+                <button
+                  id={triggerId}
+                  type="button"
+                  data-faq-trigger
+                  aria-expanded="false"
+                  aria-controls={panelId}
+                  class="group flex min-h-[68px] w-full cursor-pointer items-center justify-between gap-4 py-5 text-left sm:min-h-[76px] sm:gap-6 sm:py-6"
+                >
+                  <div class="flex min-w-0 items-baseline gap-3.5 sm:gap-6">
+                    <span
+                      data-faq-number
+                      class="shrink-0 font-mono text-xs font-medium tracking-[0.12em] text-forest-muted/80 tabular-nums transition-colors duration-250 sm:text-[13px]"
+                    >
+                      {item.number}
+                    </span>
+                    <span class="font-display text-lg font-semibold leading-[1.22] tracking-[-0.012em] text-forest sm:text-xl">
+                      {item.question}
+                    </span>
+                  </div>
+
+                  <span
+                    data-faq-icon-wrap
+                    aria-hidden="true"
+                    class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-forest/20 text-forest transition-colors duration-250"
+                  >
+                    <svg
+                      data-faq-icon
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 18 18"
+                      fill="none"
+                      class="h-4 w-4 will-change-transform"
+                    >
+                      <path
+                        d="M9 3.5V14.5M3.5 9H14.5"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                      />
+                    </svg>
+                  </span>
+                </button>
+
+                <div
+                  id={panelId}
+                  data-faq-panel
+                  role="region"
+                  aria-labelledby={triggerId}
+                  aria-hidden="true"
+                  style="height: 0; overflow: hidden; opacity: 0;"
+                >
+                  <div class="pb-6 pl-8 sm:pb-7 sm:pl-12">
+                    <p class="max-w-[60ch] text-[15px] leading-relaxed text-forest-muted sm:text-base">
+                      {item.answer}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            );
+          })
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const listEl = document.querySelector<HTMLElement>('[data-faq-list]');
+  const items = Array.from(document.querySelectorAll<HTMLElement>('[data-faq-item]'));
+
+  function setFaqState(item: HTMLElement, open: boolean, instant = false) {
+    const trigger = item.querySelector<HTMLButtonElement>('[data-faq-trigger]');
+    const panel = item.querySelector<HTMLElement>('[data-faq-panel]');
+    const icon = item.querySelector<SVGSVGElement>('[data-faq-icon]');
+
+    if (!trigger || !panel || !icon) return;
+
+    item.dataset.open = open ? 'true' : 'false';
+    trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    panel.setAttribute('aria-hidden', open ? 'false' : 'true');
+
+    gsap.killTweensOf([panel, icon]);
+
+    const duration = instant || reducedMotion ? 0 : open ? 0.38 : 0.3;
+
+    if (open) {
+      gsap.to(panel, {
+        height: 'auto',
+        opacity: 1,
+        duration,
+        ease: 'power3.out',
+        onComplete: () => {
+          ScrollTrigger.refresh();
+        },
+      });
+      gsap.to(icon, {
+        rotation: 45,
+        duration,
+        ease: 'power3.out',
+      });
+    } else {
+      gsap.to(panel, {
+        height: 0,
+        opacity: 0,
+        duration,
+        ease: 'power2.inOut',
+        onComplete: () => {
+          ScrollTrigger.refresh();
+        },
+      });
+      gsap.to(icon, {
+        rotation: 0,
+        duration,
+        ease: 'power2.inOut',
+      });
+    }
+  }
+
+  items.forEach((item) => {
+    const trigger = item.querySelector<HTMLButtonElement>('[data-faq-trigger]');
+    if (!trigger) return;
+
+    trigger.addEventListener('click', () => {
+      const isCurrentlyOpen = item.dataset.open === 'true';
+
+      items.forEach((sibling) => {
+        if (sibling !== item && sibling.dataset.open === 'true') {
+          setFaqState(sibling, false);
+        }
+      });
+
+      setFaqState(item, !isCurrentlyOpen);
+    });
+  });
+
+  if (listEl && items.length > 0 && !reducedMotion) {
+    gsap.from(items, {
+      y: 22,
+      opacity: 0,
+      duration: 0.65,
+      stagger: 0.08,
+      ease: 'power3.out',
+      clearProps: 'transform,opacity',
+      scrollTrigger: {
+        trigger: listEl,
+        start: 'top 85%',
+        once: true,
+      },
+    });
+  }
+</script>

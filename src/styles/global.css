@@ -221,6 +221,24 @@ html[data-intro-state="active"] [data-hero-fade] {
   box-shadow: 0 0 0 5px rgba(218, 252, 146, 0.16);
 }
 
+/* Hover y estados activos — Sección 05 / FAQ */
+@media (hover: hover) {
+  [data-faq-trigger]:hover [data-faq-icon-wrap] {
+    border-color: var(--color-forest);
+    background-color: var(--color-lime);
+  }
+}
+
+[data-faq-item][data-open="true"] [data-faq-number] {
+  color: var(--color-forest);
+}
+
+[data-faq-item][data-open="true"] [data-faq-icon-wrap] {
+  border-color: var(--color-forest);
+  background-color: var(--color-forest);
+  color: var(--color-lime);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-marquee-track {
     animation: none !important;
@@ -232,7 +250,10 @@ html[data-intro-state="active"] [data-hero-fade] {
   [data-service-item],
   [data-project-card],
   [data-process-step],
-  [data-process-step] [data-process-content] {
+  [data-process-step] [data-process-content],
+  [data-about-card],
+  [data-faq-item],
+  [data-footer-wordmark] {
     transform: none !important;
     opacity: 1 !important;
   }

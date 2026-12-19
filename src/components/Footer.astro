@@ -1,0 +1,108 @@
+---
+import { FOOTER_NAV_ITEMS, SITE } from '../config/site';
+---
+
+<footer
+  data-surface="dark"
+  class="relative overflow-hidden bg-forest text-alabaster"
+>
+  <!-- Barra horizontal editorial -->
+  <div class="mx-auto w-full max-w-6xl px-5 sm:px-8">
+    <div class="flex flex-col gap-6 border-t border-alabaster/14 py-8 sm:py-10 lg:flex-row lg:items-center lg:justify-between">
+      <p class="font-mono text-[11px] uppercase tracking-[0.11em] text-alabaster/70">
+        © 2026 {SITE.shortName} · {SITE.location}
+      </p>
+
+      <nav aria-label="Navegación del pie de página">
+        <ul class="flex flex-wrap items-center gap-x-5 gap-y-1">
+          {
+            FOOTER_NAV_ITEMS.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class="inline-flex min-h-[40px] items-center text-sm font-medium text-alabaster/78 transition-colors duration-200 hover:text-lime"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <a
+        href="#inicio"
+        class="group inline-flex min-h-[44px] w-fit items-center gap-2 rounded-full border border-alabaster/18 px-4 font-mono text-[11px] font-medium uppercase tracking-[0.11em] text-alabaster/85 transition-colors duration-200 hover:border-lime hover:text-lime"
+      >
+        <span>Volver arriba</span>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 16 16"
+          fill="none"
+          class="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5"
+          aria-hidden="true"
+        >
+          <path
+            d="M8 12.75V3.25M8 3.25L4.25 7M8 3.25L11.75 7"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- Cierre visual protagonista: Wordmark CHACU alineado al contenedor centrado -->
+  <div class="mx-auto w-full max-w-6xl px-5 sm:px-8">
+    <div
+      data-footer-wordmark-wrap
+      class="w-full overflow-hidden pt-4 pb-8 sm:pt-6 sm:pb-10 lg:pb-12"
+    >
+      <svg
+        data-footer-wordmark
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="164.5 373 788.7 157.8"
+        fill="none"
+        aria-hidden="true"
+        class="block h-auto w-full text-alabaster/95 will-change-transform"
+      >
+        <path
+          fill="currentColor"
+          d="M 716.18 529.92 C662.55,524.99 611.85,487.04 579.53,427.63 C576.27,421.63 574.47,419.21 573.95,420.13 C573.54,420.88 564.57,443.05 554.03,469.39 C543.48,495.73 533.79,519.69 532.48,522.64 L 530.11 528.00 L 509.22 528.00 C497.73,528.00 488.09,527.76 487.79,527.46 C487.26,526.93 497.85,502.50 535.27,418.00 L 553.64 376.50 L 574.76 376.23 L 595.87 375.96 L 598.63 382.23 C606.33,399.77 618.63,421.03 629.35,435.36 C637.74,446.57 655.80,464.93 665.91,472.54 C681.26,484.09 700.36,491.92 718.62,494.17 C735.84,496.28 749.98,492.35 760.56,482.50 C763.23,480.01 765.77,478.09 766.19,478.24 C767.59,478.71 792.00,501.12 792.00,501.93 C792.00,502.36 789.64,505.08 786.75,507.97 C769.70,525.06 745.42,532.61 716.18,529.92 ZM 870.00 529.96 C846.40,527.14 826.47,513.96 817.87,495.50 C811.60,482.02 811.62,482.22 811.24,426.75 L 810.90 376.00 L 832.45 376.00 L 854.00 376.00 L 854.00 422.89 C854.00,466.77 854.13,470.20 855.98,476.19 C858.48,484.31 863.44,490.23 869.76,492.67 C876.66,495.33 890.12,495.14 895.50,492.30 C902.91,488.38 907.74,481.30 909.88,471.20 C910.61,467.73 911.00,450.39 911.00,420.95 L 911.00 376.00 L 932.05 376.00 L 953.10 376.00 L 952.74 426.75 C952.34,483.20 952.45,482.16 945.20,497.00 C933.68,520.58 903.22,533.93 870.00,529.96 ZM 234.50 529.35 C206.13,524.81 182.61,508.72 172.07,486.64 C166.48,474.93 164.56,465.92 164.59,451.50 C164.62,435.82 166.29,428.17 172.44,415.50 C181.52,396.78 198.30,383.16 220.69,376.34 C228.57,373.94 231.14,373.65 245.00,373.60 C262.90,373.54 269.67,374.88 282.50,381.02 C290.78,384.99 303.02,394.29 305.12,398.22 C306.24,400.31 305.49,401.25 293.94,412.17 L 281.57 423.88 L 276.29 418.89 C258.60,402.16 229.91,403.39 214.73,421.52 C200.86,438.10 201.96,466.79 217.05,481.94 C227.41,492.33 240.49,496.52 260.00,495.68 C285.37,494.58 303.65,486.18 319.66,468.28 C334.63,451.53 343.15,443.68 350.60,439.77 C362.56,433.50 366.92,432.83 399.73,432.28 L 428.97 431.78 L 429.23 403.64 L 429.50 375.50 L 450.25 375.23 L 471.00 374.96 L 471.00 451.48 L 471.00 528.00 L 450.00 528.00 L 429.00 528.00 L 429.00 497.50 L 429.00 467.00 L 406.75 467.01 C370.76,467.02 368.44,467.79 354.42,484.52 C334.93,507.78 314.70,520.04 284.13,527.14 C277.53,528.68 271.04,529.23 256.50,529.49 C246.05,529.67 236.15,529.61 234.50,529.35 ZM 326.67 527.33 C326.30,526.97 326.00,525.70 326.00,524.51 C326.00,522.94 328.21,520.86 334.25,516.75 C341.92,511.54 357.38,496.75 364.80,487.52 L 368.00 483.54 L 368.00 505.77 L 368.00 528.00 L 347.67 528.00 C336.48,528.00 327.03,527.70 326.67,527.33 ZM 682.97 459.30 C669.00,451.53 657.82,440.42 654.49,430.98 C650.74,420.34 653.69,410.69 664.08,399.58 C680.01,382.54 698.41,374.36 723.22,373.27 C742.70,372.42 757.30,375.52 771.70,383.58 C778.35,387.29 792.06,399.36 791.92,401.37 C791.88,401.99 785.95,407.76 778.75,414.20 L 765.66 425.90 L 759.88 420.55 C749.23,410.69 735.97,406.58 722.43,408.94 C708.24,411.41 698.15,418.86 691.96,431.44 C688.03,439.40 687.01,448.02 688.96,456.73 C689.63,459.71 690.01,462.32 689.81,462.52 C689.61,462.73 686.53,461.28 682.97,459.30 ZM 326.24 410.25 L 326.50 375.50 L 347.25 375.23 L 368.00 374.96 L 368.00 399.01 C368.00,417.41 367.71,423.14 366.75,423.40 C350.14,427.82 341.64,431.92 333.13,439.62 C329.86,442.58 326.91,445.00 326.58,445.00 C326.25,445.00 326.09,429.36 326.24,410.25 Z"
+        />
+      </svg>
+    </div>
+  </div>
+</footer>
+
+<script>
+  import gsap from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wrap = document.querySelector<HTMLElement>('[data-footer-wordmark-wrap]');
+  const wordmark = document.querySelector<SVGSVGElement>('[data-footer-wordmark]');
+
+  if (wrap && wordmark && !reducedMotion) {
+    gsap.fromTo(
+      wordmark,
+      { yPercent: 40, opacity: 0 },
+      {
+        yPercent: 0,
+        opacity: 1,
+        duration: 1,
+        ease: 'power3.out',
+        clearProps: 'transform,opacity',
+        scrollTrigger: {
+          trigger: wrap,
+          start: 'top 95%',
+          once: true,
+        },
+      }
+    );
+  }
+</script>

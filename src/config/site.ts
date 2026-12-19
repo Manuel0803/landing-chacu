@@ -231,7 +231,7 @@ export const PROJECTS: ProjectItem[] = [
     outcome: 'Historias clínicas, pacientes y control de stock centralizados en un solo sistema.',
     description:
       'Landing page y sistema de gestión veterinaria orientado a la administración de pacientes, historias clínicas y control de stock.',
-    url: 'https://clinicamodeloveterinaria.site/',
+    url: 'https://clinicamodeloveterinaria.netlify.app/',
     tags: ['React', 'Spring Boot', 'PostgreSQL', 'Nginx'],
     image: clinicaModeloImg,
     imageAlt: 'Interfaz web de Clínica Modelo Veterinaria desarrollada por Chacú.io',
